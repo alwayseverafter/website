@@ -1,0 +1,160 @@
+/* Full-page prototype, so viewport units are fine on the stage. Inside the card
+   everything is sized in --u (1/390 of the card width, capped by its height),
+   which keeps each section on one screen from 320px phones to desktop. */
+.stage {
+  --wine: #6b1c1f;
+  --cream: #f8e6c6;
+  --door: #711f22;
+  --door-edge: #641a1d;
+  --door-seam: #54130f;
+  --panel: #fcf1de;
+  --line: #a8705a;
+  --petal: linear-gradient(135deg, #d8545a, #8e1a26);
+  height: 100dvh;
+  display: grid;
+  justify-content: center;
+  grid-template-columns: min(100%, 450px);
+  background: #e9d7b4;
+  overflow: hidden;
+  color: var(--wine);
+}
+.card { container-type: size; position: relative; height: 100dvh; overflow: hidden; box-shadow: 0 0 40px rgb(0 0 0 / 0.14); }
+.card > * { --u: min(calc(100cqw / 390), calc(100cqh / 760)); }
+.snap { height: 100%; overflow-y: scroll; scroll-snap-type: y mandatory; background: var(--cream); scrollbar-width: none; }
+.snap::-webkit-scrollbar { display: none; }
+.snap[data-locked="true"] { overflow: hidden; }
+.section { position: relative; height: 100cqh; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; text-align: center; }
+.section p, .section h1, .section h2, .section h3, .section dl, .section dd { margin: 0; font-weight: 400; }
+
+/* The nikah invitation: same layout, emerald and gold. */
+.stage[data-theme="nikah"] {
+  --wine: #17483b;
+  --cream: #f7efdd;
+  --door: #12493b;
+  --door-edge: #0f3d32;
+  --door-seam: #08291f;
+  --panel: #fffaf0;
+  --line: #b08d4c;
+  --petal: linear-gradient(135deg, #fff6e6, #e3b7a4);
+  background: #e3dac2;
+}
+.stage[data-theme="nikah"] .tap { border-color: #cda45a; color: #f0dcae; }
+.stage[data-theme="nikah"] .hanging path { stroke: #ab8440; }
+.stage[data-theme="nikah"] .hanging .solid { fill: #d9b566; stroke: #ab8440; }
+.stage[data-theme="nikah"] .hanging .flame { fill: #eeb04c; stroke: none; }
+.stage[data-theme="nikah"] .roses { filter: hue-rotate(125deg) saturate(0.55); }
+.stage[data-theme="nikah"] .circles span { background: #fffaf0; border-color: rgb(176 141 76 / 0.5); }
+.stage[data-theme="nikah"] .verse { max-width: calc(var(--u) * 320); margin-inline: auto; font: italic 400 calc(var(--u) * 15.5) / 1.5 var(--f-serif), serif; text-wrap: balance; }
+.arabic, .arabicClosing { font-family: var(--f-arabic), serif; color: #96722f; }
+.arabic { margin-bottom: calc(var(--u) * 4) !important; font-size: calc(var(--u) * 27); line-height: 1.7; }
+.arabicClosing { font-size: calc(var(--u) * 28); line-height: 1.5; }
+.stage[data-theme="nikah"] .venueInner { padding-bottom: calc(var(--u) * 62); }
+
+/* doors */
+.doors { position: absolute; inset: 0; z-index: 20; padding: 0; border: 0; background: none; cursor: pointer; width: 100%; }
+.doorLeft, .doorRight { position: absolute; top: 0; bottom: 0; width: 50%; background: linear-gradient(90deg, var(--door-edge), var(--door) 70%, var(--door-seam)); transition: transform 1.5s cubic-bezier(0.76, 0, 0.24, 1); }
+.doorLeft { left: 0; box-shadow: 10px 0 30px rgb(0 0 0 / 0.5); z-index: 1; }
+.doorRight { right: 0; background: linear-gradient(270deg, var(--door-edge), var(--door) 70%, var(--door-seam)); }
+.doors[data-open="true"] .doorLeft { transform: translateX(-104%); }
+.doors[data-open="true"] .doorRight { transform: translateX(104%); }
+.tap { position: absolute; z-index: 2; left: 50%; top: 50%; translate: -50% -50%; white-space: nowrap; padding: 0.45em 1.2em 0.5em; border: 1px solid rgb(248 230 198 / 0.45); border-radius: 99px; color: var(--cream); font: 400 calc(var(--u) * 30) var(--f-script), cursive; animation: pulse 2.4s ease-in-out infinite; transition: opacity 0.3s; }
+.doors[data-open="true"] .tap { opacity: 0; animation: none; }
+@keyframes pulse { 50% { transform: scale(1.04); opacity: 0.75; } }
+
+/* cover */
+.coverImg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; pointer-events: none; }
+/* Roses hang from the top and the castle stands on the bottom, so short phones crop only the sky between. */
+.arch { position: absolute; top: 0; left: 0; width: 100%; pointer-events: none; transform-origin: 50% 0; }
+.couple { position: absolute; left: 50%; bottom: 7%; height: 27%; translate: -50% 0; pointer-events: none; }
+.coverText { position: absolute; left: 0; right: 0; top: 17%; display: flex; flex-direction: column; align-items: center; }
+.kicker { font-size: calc(var(--u) * 11.5); letter-spacing: 0.3em; line-height: 1.6; text-transform: uppercase; }
+.names { margin: calc(var(--u) * 14) 0 calc(var(--u) * 12) !important; display: flex; flex-direction: column; font: 400 calc(var(--u) * 47) / 1 var(--f-script), cursive; }
+.amp { font: italic 400 calc(var(--u) * 24) / 1.5 var(--f-serif), serif; opacity: 0.8; }
+.coverLine { width: calc(var(--u) * 218); font: italic 400 calc(var(--u) * 14) / 1.55 var(--f-serif), serif; text-wrap: balance; }
+.kicker, .names, .coverLine, .down { opacity: 0; }
+.cover[data-open="true"] .kicker { animation: rise 0.8s 1.1s both; }
+.cover[data-open="true"] .names { animation: bloom 1.1s 1.3s both; }
+.cover[data-open="true"] .coverLine { animation: rise 1s 1.9s both; }
+.cover[data-open="true"] .down { animation: rise 1s 2.6s both; }
+.cover[data-open="true"] .coverImg, .cover[data-open="true"] .arch { animation: settle 3.2s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.cover[data-open="true"] .arch { animation-duration: 4.2s; }
+@keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+@keyframes bloom { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: none; } }
+@keyframes settle { from { transform: scale(1.08); } to { transform: none; } }
+.down { position: absolute; left: 0; right: 0; bottom: 1%; width: fit-content; min-width: 88px; margin: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 0; background: none; color: #fff4dc; cursor: pointer; font-size: calc(var(--u) * 10.5); letter-spacing: 0.32em; text-indent: 0.32em; text-transform: uppercase; text-shadow: 0 1px 6px rgb(0 0 0 / 0.7); }
+.down svg { animation: bob 2s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(6px); } }
+.petals { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.petals i { position: absolute; top: 0; border-radius: 90% 10% 80% 30%; background: var(--petal); animation: fall linear infinite; }
+@keyframes fall {
+  0% { transform: translate(0, -5cqh) rotate(0); opacity: 0; }
+  10% { opacity: 0.85; }
+  50% { transform: translate(9cqw, 50cqh) rotate(200deg); }
+  90% { opacity: 0.7; }
+  100% { transform: translate(-3cqw, 104cqh) rotate(420deg); opacity: 0; }
+}
+
+/* reveal */
+.rise { opacity: 0; transform: translateY(24px); transition: opacity 1s, transform 1s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.rise[data-seen="true"] { opacity: 1; transform: none; }
+.stagger > * { opacity: 0; transform: translateY(30px); transition: opacity 0.9s, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.stagger[data-seen="true"] > * { opacity: 1; transform: none; }
+.stagger > :nth-child(2) { transition-delay: 0.2s; }
+.stagger > :nth-child(3) { transition-delay: 0.4s; }
+.stagger > :nth-child(4) { transition-delay: 0.6s; }
+
+/* letter */
+.hanging { position: absolute; top: 0; left: 0; width: 100%; height: calc(var(--u) * 172); }
+.hanging g[style] { animation: swing ease-in-out infinite alternate; }
+.hanging path { fill: none; stroke: #9a6a4c; stroke-width: 1.1; stroke-linejoin: round; }
+.hanging .solid { fill: #b5525099; stroke: #9c3f3f; }
+.hanging .flame { fill: #eeb04c; stroke: none; animation: flicker 1.7s ease-in-out infinite alternate; }
+@keyframes swing { from { transform: rotate(-2.6deg); } to { transform: rotate(2.6deg); } }
+@keyframes flicker { from { opacity: 0.55; } to { opacity: 1; } }
+.letterText { position: absolute; inset: calc(var(--u) * 180) 0 auto; padding: 0 7%; }
+.verse { font: 400 calc(var(--u) * 33) / 1.1 var(--f-script), cursive; }
+.verseRef { font: italic 400 calc(var(--u) * 11.5) / 2 var(--f-serif), serif; opacity: 0.8; }
+.body { max-width: calc(var(--u) * 285); margin: calc(var(--u) * 10) auto calc(var(--u) * 18) !important; font-size: calc(var(--u) * 14); line-height: 1.55; }
+.fullName { font: 400 calc(var(--u) * 22) / 1.3 var(--f-serif), serif; }
+.parents { font: italic 400 calc(var(--u) * 12.5) / 1.6 var(--f-serif), serif; opacity: 0.85; }
+.and { font: 400 calc(var(--u) * 25) / 1.4 var(--f-script), cursive; }
+.withUs { margin-top: calc(var(--u) * 14) !important; font-size: calc(var(--u) * 11); letter-spacing: 0.16em; text-transform: uppercase; }
+.siblings span { display: block; }
+.siblings { font: 400 calc(var(--u) * 13.5) / 1.55 var(--f-serif), serif; }
+.roses { position: absolute; left: -4%; right: -4%; bottom: calc(var(--u) * -44); display: flex; justify-content: center; pointer-events: none; }
+.roses img { width: 27%; margin: 0 -3%; align-self: flex-start; transform-origin: 50% 100%; opacity: 0; transform: translateY(70%); transition: opacity 1.4s, transform 1.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.roses img:nth-child(even) { transition-delay: 0.25s; scale: -1 1; }
+.roses[data-seen="true"] img { opacity: 0.85; transform: none; animation: sway 6s 1.8s ease-in-out infinite alternate; }
+.roses img:nth-child(odd) { animation-duration: 7.4s !important; }
+@keyframes sway { from { transform: rotate(0); } to { transform: rotate(2.4deg); } }
+
+/* date */
+.lineCouple { position: absolute; left: 0; width: 100%; top: 50%; translate: 0 -46%; height: 74%; opacity: 0.32; }
+.lineCouple path { fill: none; stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.6s ease-in-out; }
+.lineCouple[data-drawn="true"] path { stroke-dashoffset: 0; }
+.dateInner { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.title { font: 400 calc(var(--u) * 36) / 1.2 var(--f-serif), serif !important; }
+.circles { display: flex; gap: calc(var(--u) * 9); margin: calc(var(--u) * 28) 0 calc(var(--u) * 20); }
+.circles span { width: calc(var(--u) * 98); aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: rgb(250 238 228 / 0.92); border: 1px solid rgb(107 28 31 / 0.14); box-shadow: 0 8px 20px rgb(107 28 31 / 0.07); font: 400 calc(var(--u) * 21) var(--f-serif), serif; }
+.weekday { font: italic 400 calc(var(--u) * 17) var(--f-serif), serif; }
+.count { display: flex; gap: calc(var(--u) * 13); margin-top: calc(var(--u) * 28); }
+.count div { width: calc(var(--u) * 66); }
+.count b { display: grid; place-items: center; height: calc(var(--u) * 64); border-radius: calc(var(--u) * 14); background: #fdf4e4; box-shadow: 0 4px 12px rgb(107 28 31 / 0.1); font: 400 calc(var(--u) * 24) var(--f-serif), serif; font-variant-numeric: lining-nums tabular-nums; }
+.count span { display: block; margin-top: calc(var(--u) * 8); font-size: calc(var(--u) * 10); letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* venue */
+.venueInner { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 5.5%; }
+.venueCard { display: block; width: 100%; margin: calc(var(--u) * 20) 0 calc(var(--u) * 22); padding: calc(var(--u) * 24) calc(var(--u) * 26) calc(var(--u) * 14); border-radius: calc(var(--u) * 26); border-top: 3px solid #d9b59c; background: var(--panel); box-shadow: 0 14px 34px rgb(107 28 31 / 0.09); color: inherit; text-decoration: none; transition: transform 0.2s; }
+.venueCard:active { transform: scale(0.98); }
+.venueCard h3 { font: 400 calc(var(--u) * 25) / 1.2 var(--f-serif), serif; }
+.city { margin: calc(var(--u) * 5) 0 calc(var(--u) * 14) !important; font-size: calc(var(--u) * 12); letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.8; }
+.plan { padding: calc(var(--u) * 10) 0; border: solid rgb(107 28 31 / 0.22); border-width: 1px 0; }
+.plan div { display: flex; gap: calc(var(--u) * 12); text-align: left; font-size: calc(var(--u) * 13.5); line-height: 1.85; }
+.plan dt { flex: 0 0 calc(var(--u) * 68); font-weight: 400; }
+.venueCard img { width: 100%; margin-top: calc(var(--u) * 16); border-radius: calc(var(--u) * 14); filter: sepia(0.25); }
+.hint { margin-top: calc(var(--u) * 9) !important; font: italic 400 calc(var(--u) * 12) var(--f-serif), serif; opacity: 0.8; }
+.closing { font: 400 calc(var(--u) * 36) / 1.1 var(--f-script), cursive; }
+
+.music { position: absolute; z-index: 10; right: 16px; bottom: 16px; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: rgb(253 244 228 / 0.92); box-shadow: 0 4px 14px rgb(0 0 0 / 0.16); color: var(--wine); cursor: pointer; animation: rise 0.6s 1.6s both; }
+
+@media (prefers-reduced-motion: reduce) { .petals { display: none; } }
