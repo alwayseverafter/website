@@ -1,0 +1,11 @@
+.theme { --paper: #f8f3e4; --sheet: #efe5cc; --ink: #3d3d24; --soft: #626044; --accent: #6b6424; --name: #4b4f1f; --display: var(--f-display), serif; --text: var(--f-text), serif; --h1: 15.6vw; --h1-max: 4.5rem; --foil-a: #c9a353; --foil-b: #f3dfa4; --foil-c: #8f6b2b; --start: 1; --wait: 3.9s; --house: 1000 / 589; }
+.theme [data-part="day"] dd { font-family: var(--display); }
+.theme [data-part="day"] small { font-family: var(--text); }
+
+/* The button is stamped in the same foil as the label. */
+.theme section > button span { border-radius: 4px; background: linear-gradient(105deg, #c39a49, #f0dca0 45%, #d2ae60 70%, #e9d08e); color: #1d3323; box-shadow: 0 4px 14px rgb(5 14 8 / 0.45), inset 0 1px 0 rgb(255 250 225 / 0.7); }
+.theme section > button:focus-visible span { outline-color: #f3dfa4; }
+/* The paper waits until the green is gone. */
+.theme main { animation: paper 1.5s ease 3.5s backwards; }
+@keyframes paper { from { opacity: 0; transform: translateY(50px); } }
+@media (prefers-reduced-motion: reduce) { .theme { --wait: 0.5s; } .theme main { animation: none; } }

@@ -1,0 +1,141 @@
+/* Invitations that open on to a painted scene. Each sets the variables below.
+   All sizes on the cover follow the stage, a 9:16 picture that always covers it. */
+.theme {
+  --paper: #f8f1e5; --sheet: #f1e4d1; --fibre: #fffbf2; --ink: #4a4438; --soft: #6b6354; --accent: #86642a; --name: var(--accent);
+  --display: Georgia, serif; --text: Georgia, serif; --h1: 15.5vw; --h1-max: 4.4rem; --h1-high: 8.6svh; --h2: clamp(2.1rem, 9.6vw, 2.9rem); --size: 1.3rem;
+  --metal: linear-gradient(105deg, #93702f 25%, #b8934a 44%, #dcc07c 51%, #b8934a 58%, #93702f 76%);
+  --lx: 19.6%; --ly: 23.4%; --lw: 30.6%; --lh: 75.9%; --hinge: 0.028; --swing: -82deg;
+  /* When the names start to appear after the tap. */
+  --wait: 4s; --mark: 32px;
+  background: var(--paper) url("/einladung/papier.webp"); background-blend-mode: multiply; font-size: var(--size);
+}
+.cover { --w: max(100vw, 56.25svh); position: relative; height: 100svh; overflow: hidden; text-align: center; view-timeline: --cover block; }
+.stage { position: absolute; left: 50%; bottom: 0; width: var(--w); aspect-ratio: 9 / 16; translate: -50% 0; }
+.stage img { display: block; max-width: none; }
+.scene, .frame { width: 100%; height: 100%; }
+
+/* ── the gate ── */
+.scene { transform: scale(var(--start, 0.94)); transform-origin: 50% 62%; transition: transform 5.6s cubic-bezier(0.45, 0, 0.15, 1) 0.9s; }
+.wall { position: absolute; inset: 0; perspective: 160vh; perspective-origin: 50% 60%; transform-origin: 50% 58%; transition: transform 4.4s cubic-bezier(0.6, 0, 0.3, 1) 1.5s, opacity 1.5s ease-in 3.5s, visibility 0s 5.9s; }
+.frame { position: absolute; inset: 0; }
+.leaf { position: absolute; left: var(--lx); top: var(--ly); width: var(--lw); height: var(--lh); transform-origin: calc(var(--hinge) * 100%) 50%; transition: transform 3.4s cubic-bezier(0.5, 0, 0.2, 1) 0.15s; }
+/* Flipped around its own hinge, which is why it starts so far right. */
+.mirrored { left: calc(100% - var(--lx) - 2 * var(--hinge) * var(--lw)); scale: -1 1; }
+.theme[data-open="true"] .scene { transform: scale(1); }
+.theme[data-open="true"] .wall { transform: scale(2.5); opacity: 0; visibility: hidden; }
+.theme[data-open="true"] .leaf { transform: rotateY(var(--swing)); }
+
+/* ── names over the scene ── */
+.title { position: absolute; inset: max(4svh, 8svh - 1.1rem) 16px auto; color: var(--ink); font-size: 1.25rem; line-height: 1.4; }
+.title > * { opacity: 0; transform: translateY(18px); transition: opacity 1.8s ease, transform 2.2s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.theme[data-open="true"] .title > * { opacity: 1; transform: none; }
+.theme[data-open="true"] .title > :nth-child(1) { transition-delay: var(--wait); }
+.theme[data-open="true"] .title > :nth-child(2) { transition-delay: calc(var(--wait) + 0.4s); }
+.theme[data-open="true"] .title > :nth-child(3) { transition-delay: calc(var(--wait) + 1s); }
+.theme .title h1 { margin: 0.1em 0 0.12em; padding: 0 0.1em; font-family: var(--display); font-size: min(var(--h1-max), var(--h1), var(--h1-high)); line-height: 1.02; color: var(--name); }
+.title h1 i { display: block; margin: 0.15em 0 -0.05em; font-family: var(--text); font-size: 0.27em; line-height: 1; }
+
+/* ── petals ── */
+.falling { position: absolute; inset: 0; pointer-events: none; }
+.falling span { position: absolute; top: -40px; left: var(--x); animation: fall var(--t) linear var(--d) infinite backwards; }
+.falling i { display: block; width: 32px; height: 32px; scale: var(--s); background: var(--sprite) calc(var(--n) * 20%) 0 / 600% 100%; animation: flutter calc(var(--t) / 3.5) ease-in-out var(--d) infinite alternate; }
+.falling span:nth-child(1) { --x: 8%; --t: 13s; --d: 4.5s; --n: 0; --s: 0.9; }
+.falling span:nth-child(2) { --x: 78%; --t: 16s; --d: 5.5s; --n: 1; --s: 0.7; }
+.falling span:nth-child(3) { --x: 32%; --t: 18s; --d: 8s; --n: 2; --s: 0.6; }
+.falling span:nth-child(4) { --x: 90%; --t: 14s; --d: 10s; --n: 3; --s: 1; }
+.falling span:nth-child(5) { --x: 55%; --t: 19s; --d: 12s; --n: 4; --s: 0.55; }
+.falling span:nth-child(6) { --x: 18%; --t: 15s; --d: 13s; --n: 5; --s: 0.75; }
+.falling span:nth-child(7) { --x: 68%; --t: 17s; --d: 7s; --n: 0; --s: 0.6; }
+.falling span:nth-child(8) { --x: 2%; --t: 20s; --d: 9s; --n: 3; --s: 0.65; }
+.falling span:nth-child(9) { --x: 44%; --t: 14s; --d: 15s; --n: 1; --s: 0.85; }
+@keyframes fall { 0% { transform: translateY(0); opacity: 0; } 8% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(105svh); opacity: 0; } }
+@keyframes flutter { from { transform: translateX(-26px) rotate3d(1, 0.4, 0.6, -50deg); } to { transform: translateX(34px) rotate3d(0.5, 1, 0.8, 130deg); } }
+.cover[data-away="true"] :is(.falling span, .falling i) { animation-play-state: paused; }
+
+/* The whole gate is the button, the label only says so. */
+.enter { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.enter span { position: absolute; left: 50%; bottom: max(6svh, 28px); translate: -50% 0; display: grid; place-items: center; min-height: 50px; padding: 0 30px; border-radius: 99px; background: var(--paper); color: var(--ink); box-shadow: 0 6px 24px rgb(60 42 15 / 0.28); font: 1.25rem var(--text); white-space: nowrap; transition: opacity 0.5s; }
+.enter:disabled { pointer-events: none; }
+.enter:disabled span { opacity: 0; }
+.enter:focus-visible { outline: none; }
+.enter:focus-visible span { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* ── page ── */
+.page { position: relative; z-index: 1; overflow-x: clip; padding-bottom: 5rem; }
+.page :global([data-part]) { max-width: 30rem; padding: 3.75rem 30px; font-size: var(--size); line-height: 1.5; }
+.page :global([data-part]) h2 { margin-bottom: 0.35em; color: var(--accent); font-size: var(--h2); line-height: 1.12; }
+.page > .sheet:nth-child(2) > :first-child { padding-top: 8rem; }
+.sheet > :global([data-part]) + :global([data-part]) { padding-top: 0; }
+
+.page :global([data-part="info"]) dt { font: italic 1.5rem / 1.3 var(--text); color: var(--accent); }
+.page :global([data-part="goodbye"]) > :last-child { font-size: calc(var(--h2) * 0.85); line-height: 1.15; text-wrap: balance; }
+
+/* Flowers spill from the scene on to the paper and hide where the two meet. */
+.spill { position: absolute; z-index: 2; left: 50%; top: 0; width: min(100%, 34rem); translate: -50% 0; pointer-events: none; animation: bloom 1.8s ease calc(var(--wait) - 0.6s) both; }
+@keyframes bloom { from { opacity: 0; transform: translateY(40px); } }
+.spill img { position: absolute; top: 0; width: 74%; animation: sway 7s ease-in-out infinite alternate; }
+.spill img:first-child { left: -13%; translate: 0 -58%; transform-origin: 20% 80%; }
+.spill img:last-child { left: 87.4%; width: 64%; translate: 0 -52%; scale: -1 1; animation-duration: 8.5s; transform-origin: 20% 80%; }
+@keyframes sway { from { transform: rotate(-1.2deg); } to { transform: rotate(1.6deg) scale(1.015); } }
+
+/* Torn paper: two rims and the sheet between them, in one mask. A paler copy,
+   shifted a little, shows at the tear as the fibres inside the paper. */
+.sheet { position: relative; max-width: 34rem; margin: 0 auto; filter: drop-shadow(0 4px 8px rgb(92 66 28 / 0.17)); }
+.page > .sheet:nth-child(2) { margin-top: -34px; }
+.sheet::before, .sheet::after { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--sheet) url("/einladung/papier.webp"); background-blend-mode: multiply;
+  mask: url("/einladung/riss-oben.webp") 0 0 / 900px 36px repeat-x, url("/einladung/riss-unten.webp") 260px 100% / 900px 36px repeat-x, linear-gradient(#000, #000) 0 35px / 100% calc(100% - 70px) no-repeat; }
+.sheet::before { inset: -4px 0; background: var(--fibre); mask-position: -14px 0, 274px 100%, 0 35px; }
+.cornerTop, .cornerEnd, .footRight { position: absolute; width: 50%; pointer-events: none; }
+.cornerTop { right: -7%; top: -52px; rotate: 180deg; }
+.cornerEnd { left: -8%; bottom: -46px; }
+.footRight { right: -8%; bottom: -46px; width: 42%; scale: -1 1; }
+.branch { display: block; aspect-ratio: 900 / 412; width: min(64%, 17rem); margin: 3.25rem auto -2.25rem; }
+
+/* ── countdown ── */
+.units { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 21rem; margin: 0 auto; }
+.units p { margin: 0 !important; font-size: 1.05rem; color: var(--soft); }
+.units b { display: block; font: 400 clamp(2.5rem, 12vw, 3.1rem) / 1.25 var(--text); font-variant-numeric: lining-nums tabular-nums; background: var(--metal) 100% 0 / 300% 100%; background-clip: text; color: transparent; }
+[data-seen="true"] .units b { animation: shimmer 5.5s ease-in-out infinite; }
+@keyframes shimmer { 50% { background-position: 0 0; } }
+
+/* ── the day ── */
+.day { position: relative; margin-top: 1.75rem; text-align: left; }
+.day dl { display: grid; gap: 1.6rem; }
+.day dl > div { display: grid; grid-template-columns: 5.3rem 1fr; gap: 2.7rem; align-items: baseline; }
+.day dt { text-align: right; color: var(--accent); font-variant-numeric: lining-nums; white-space: nowrap; }
+.day dd { line-height: 1.3; }
+.day small { display: block; margin-top: 0.2rem; color: var(--soft); font-size: 1.1rem; }
+.stem { position: absolute; left: calc(5.3rem + 1.35rem); top: 0.9rem; bottom: 1.2rem; width: 1px; background: color-mix(in srgb, var(--accent) 45%, transparent); }
+.stem div { height: 100%; }
+.stem img { position: absolute; left: calc(var(--mark) / -2 + 0.5px); top: calc(var(--mark) / -2); width: var(--mark); max-width: none; }
+@supports (animation-timeline: view()) {
+  .day { view-timeline: --day block; }
+  .stem div { animation: travel linear both; animation-timeline: --day; animation-range: entry 75% exit 10%; }
+  .stem img { animation: turn linear both; animation-timeline: --day; animation-range: entry 75% exit 10%; }
+  /* The scene stays behind a little while the page moves on. */
+  .drift { animation: behind linear both; animation-timeline: --cover; animation-range: exit 0% exit 100%; }
+  .theme[data-open="true"] .title { animation: lift linear both; animation-timeline: --cover; animation-range: exit 0% exit 70%; }
+}
+.drift { height: 100%; }
+@keyframes travel { to { transform: translateY(100%); } }
+@keyframes turn { to { transform: rotate(var(--turn, 0deg)); } }
+@keyframes behind { to { transform: translateY(26%); } }
+@keyframes lift { to { transform: translateY(9svh); opacity: 0; } }
+
+/* ── the house: the drawing appears from left to right ── */
+.house { display: block; aspect-ratio: var(--house, 1000 / 640); width: 112%; max-width: none; margin: 1.5rem -6% 0.5rem; mask: linear-gradient(100deg, #000 42%, transparent 58%) 100% 0 / 260% 100% no-repeat; transition: opacity 0.6s, mask-position 3.2s cubic-bezier(0.4, 0, 0.3, 1) 0.3s !important; transform: none !important; }
+[data-seen="true"] > .house { mask-position: 0 0; }
+
+/* A phone-wide picture would be cropped to the lawn on a desk screen, so the
+   scene keeps its shape there and the paper continues on both sides. */
+@media (min-aspect-ratio: 3 / 4) {
+  .cover { --w: 56.25svh; width: var(--w); margin: 0 auto; }
+  .theme .title h1 { font-size: min(var(--h1-high), 5.4rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wall { transition: opacity 0.8s, visibility 0s 0.8s; }
+  .theme[data-open="true"] .wall, .theme[data-open="true"] .leaf, .scene, .title > *, .house { transform: none; transition-delay: 0s !important; }
+  .house { mask: none; }
+  .falling { display: none; }
+  .spill img, .units b, .drift, .title, .stem div, .stem img { animation: none !important; }
+}

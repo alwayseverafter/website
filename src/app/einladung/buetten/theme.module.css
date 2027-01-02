@@ -1,0 +1,14 @@
+.theme { --paper: #f6f2ea; --ink: #47433a; --accent: #6a6a44; --display: var(--f-display), serif; }
+/* Letterpress: dark upper edge, light lower edge. */
+.theme h1 { display: flex; flex-direction: column; align-items: center; margin: 0.28em 0 0.34em; font: 400 min(18vw, 11svh) / 0.98 var(--display); letter-spacing: -0.01em; color: #56563a; text-shadow: 0 1px 0 #fff, 0 -1px 0 rgb(50 45 30 / 0.3); }
+.theme h1 i { font: 400 0.46em / 1.35 var(--f-script), cursive; letter-spacing: 0; }
+.theme h1 ~ p, .theme p:has(+ h1) { font: 400 1.35rem / 1.4 var(--display); }
+/* The date sits in a plate pressed into the sheet. */
+.theme [data-part="when"] { margin: 2.5rem 20px; padding-block: 3rem; border-radius: 3px; box-shadow: inset 1px 2px 4px rgb(84 66 36 / 0.34), inset -1px -1px 1px rgb(255 255 255 / 0.9), 1px 1px 0 #fff; }
+.theme [data-part="goodbye"] { padding-top: 2.5rem; }
+.theme [data-part="goodbye"] > p:last-child { font: 400 2.7rem / 1.2 var(--f-script), cursive; }
+@media (min-width: 36rem) { .theme [data-part="when"] { margin-inline: auto; } }
+@media (min-aspect-ratio: 4 / 5) {
+  .theme h1 { flex-direction: row; align-items: baseline; gap: 0.22em; font-size: min(8.6vw, 17svh); }
+  .theme h1 ~ p, .theme p:has(+ h1) { font-size: 1.7rem; }
+}

@@ -1,0 +1,96 @@
+/* All sizes on the envelope follow the stage, a 1:2 or 16:10 picture that always
+   covers the screen. The flap boxes are the crops of the rendered pictures. */
+.theme {
+  --w: max(100vw, 50svh); --seal: calc(var(--w) * 0.42); --label: calc(var(--w) * 0.31);
+  --side: 59.074%; --right: 40.833%; --low: 45.648%; --high: 56.019%;
+  --tile: url("/einladung/buetten-papier.webp");
+  background: var(--paper);
+}
+.cover { position: relative; height: 100svh; overflow: hidden; text-align: center; background: #ece5d9; }
+.theme[data-open="true"] .cover { background: #7b7d5a radial-gradient(transparent 55%, rgb(30 30 12 / 0.45)); }
+.theme[data-open="true"] .cover[data-away="true"] { background: none; }
+
+/* ── the card inside ──
+   Its paper ends on a full tile at the bottom edge, where the page begins with one. */
+.card { position: absolute; inset: 0; background: var(--paper) var(--tile) 0 100% / 480px; }
+.theme[data-open="false"] .card { visibility: hidden; }
+.theme[data-open="true"] .card { animation: nearer 2.5s cubic-bezier(0.45, 0, 0.15, 1) 2.6s both; }
+@keyframes nearer { from { transform: translateY(1.5%) scale(0.86); box-shadow: 0 12px 40px rgb(25 24 8 / 0.5); } to { transform: none; box-shadow: 0 12px 40px rgb(25 24 8 / 0.5); } }
+.theme[data-open="true"] [data-away="true"] .card { animation: none; }
+/* Corners keep their shape, only the plain pressed line between them stretches. */
+.frame { --c: min(47vw, 31svh); position: absolute; inset: 4px; border: solid transparent; border-width: calc(var(--c) * 1.4167) var(--c); border-image: url("/einladung/buetten-rahmen.webp") 680 480 stretch; }
+.title { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+/* ── the envelope ── */
+.stage { position: absolute; left: 50%; top: 50%; width: var(--w); aspect-ratio: 1 / 2; translate: -50% -50%; perspective: 200svh; pointer-events: none; }
+.theme[data-open="true"] .stage { animation: gone 0.1s linear 4.3s both; }
+@keyframes gone { to { opacity: 0; } }
+.layer { position: absolute; inset: 0; }
+.layer img { position: absolute; max-width: none; }
+.left { left: 0; top: 0; width: var(--side); height: 100%; }
+.right { left: var(--right); top: 0; width: calc(100% - var(--right)); height: 100%; }
+.bottom { left: 0; top: var(--low); width: 100%; height: calc(100% - var(--low)); }
+.top { left: 0; top: 0; width: 100%; height: var(--high); }
+.shadow { opacity: 0.45; }
+.shadow img { translate: calc(var(--w) * 0.006) calc(var(--w) * 0.011); scale: 1.035; transform-origin: 100% 100%; }
+.shade { opacity: 0; }
+
+.goUp { transform-origin: 50% 0; }
+.goDown { transform-origin: 50% 100%; }
+.goLeft { transform-origin: 0 50%; }
+.goRight { transform-origin: 100% 50%; }
+.shadowUp { transform-origin: 50% 0; }
+.shadowDown { transform-origin: 50% 100%; }
+
+.theme[data-open="true"] :is(.goUp, .shadowUp, .goUp .shade) { animation: up 1.9s cubic-bezier(0.5, 0, 0.55, 1) 0.95s both; }
+.theme[data-open="true"] :is(.goDown, .shadowDown, .goDown .shade) { animation: down 1.7s cubic-bezier(0.5, 0, 0.45, 1) 2s both; }
+.theme[data-open="true"] :is(.goLeft, .shadowLeft, .goLeft .shade) { animation: left 1.8s cubic-bezier(0.5, 0, 0.45, 1) 2.2s both; }
+.theme[data-open="true"] :is(.goRight, .shadowRight, .goRight .shade) { animation: right 1.8s cubic-bezier(0.5, 0, 0.45, 1) 2.3s both; }
+.theme[data-open="true"] .shadowUp { animation-name: shadowUp; }
+.theme[data-open="true"] .shadowDown { animation-name: shadowDown; }
+.theme[data-open="true"] .shadowLeft { animation-name: shadowLeft; }
+.theme[data-open="true"] .shadowRight { animation-name: shadowRight; }
+.theme[data-open="true"] .layer .shade { animation-name: shade; }
+@keyframes up { to { transform: rotateX(84deg); } }
+@keyframes down { 22% { transform: rotateX(-9deg); } to { transform: translateY(68%) rotateX(-46deg); } }
+@keyframes left { 22% { transform: rotateY(-9deg); } to { transform: translateX(-72%) rotateY(-46deg); } }
+@keyframes right { 22% { transform: rotateY(9deg); } to { transform: translateX(72%) rotateY(46deg); } }
+/* A shadow stays on the paper below, runs ahead of its flap and grows faint. */
+@keyframes shadowUp { 35% { opacity: 0.34; } 75% { opacity: 0.16; } to { transform: translate(3%, 5%) scale(1.06, 0.12); opacity: 0; } }
+@keyframes shadowDown { 22% { transform: translate(1.5%, 1.5%); opacity: 0.34; } 62% { opacity: 0.14; } 80% { opacity: 0; } to { transform: translate(4%, 78%); opacity: 0; } }
+@keyframes shadowLeft { 22% { transform: translate(2%, 1%); opacity: 0.34; } 62% { opacity: 0.14; } 80% { opacity: 0; } to { transform: translate(-82%, 3%); opacity: 0; } }
+@keyframes shadowRight { 22% { transform: translate(1%, 1%); opacity: 0.34; } 62% { opacity: 0.14; } 80% { opacity: 0; } to { transform: translate(90%, 3%); opacity: 0; } }
+@keyframes shade { to { opacity: 0.4; } }
+
+/* ── the seal: pressed, then in two halves that leave with their flaps ── */
+.stage .seal { position: absolute; left: calc(50% - var(--seal) / 2); top: calc(50% - var(--seal) / 2); width: var(--seal); height: var(--seal); max-width: none; }
+.upper, .lower { opacity: 0; }
+.theme[data-open="true"] .whole { animation: press 0.5s ease-in-out both; }
+.theme[data-open="true"] .upper { animation: breakUp 0.55s cubic-bezier(0.2, 0.8, 0.3, 1) 0.46s both; }
+.theme[data-open="true"] .lower { animation: breakDown 0.55s cubic-bezier(0.2, 0.8, 0.3, 1) 0.46s both; }
+@keyframes press { 60% { transform: scale(0.955); opacity: 1; } 92% { transform: none; opacity: 1; } 93%, to { opacity: 0; } }
+@keyframes breakUp { 0%, 1% { transform: none; } 0%, to { opacity: 1; } to { transform: translate(-1.5%, -3.5%) rotate(-2.5deg); } }
+@keyframes breakDown { 0%, 1% { transform: none; } 0%, to { opacity: 1; } to { transform: translate(1%, 3%) rotate(2deg); } }
+
+/* The whole envelope is the button, the label is pressed into its paper. */
+.enter { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.enter span { position: absolute; left: 50%; top: calc(50% + var(--label)); translate: -50% -50%; display: grid; place-items: center; min-height: 44px; padding: 0 min(18px, 4.4vw) 2px; border-radius: 99px; color: #4a4a2c; white-space: nowrap; font: italic 500 min(1.25rem, 5.6vw) var(--display); transition: opacity 0.35s;
+  box-shadow: inset 1px 1.5px 2.5px rgb(84 66 36 / 0.42), inset -1px -1px 1px rgb(255 255 255 / 0.7), 1px 1px 0 rgb(255 255 255 / 0.75); background: rgb(120 100 64 / 0.05); }
+.enter:disabled { pointer-events: none; }
+.enter:disabled span { opacity: 0; }
+.enter:focus-visible { outline: none; }
+.enter:focus-visible span { outline: 2px solid #4a4a2c; outline-offset: 4px; }
+
+/* ── page ── */
+.page { position: relative; overflow-x: clip; padding-bottom: 4rem; background: var(--tile) 0 0 / 480px; }
+.twig { display: block; width: min(74%, 19rem); height: auto; margin: 0 auto; }
+
+@media (min-aspect-ratio: 4 / 5) {
+  .theme { --w: max(100vw, 160svh); --seal: calc(var(--w) * 0.19); --label: calc(var(--w) * 0.125); --side: 55.104%; --right: 44.844%; --low: 42.167%; --high: 60.833%; }
+  .stage { aspect-ratio: 16 / 10; }
+  .enter span { font-size: 1.5rem; padding-inline: 26px; min-height: 50px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme[data-open="true"] .stage { animation: gone 0.9s ease both; }
+  .theme[data-open="true"] :is(.card, .layer, .layer .shade, .seal) { animation: none; }
+}

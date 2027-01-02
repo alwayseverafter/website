@@ -1,0 +1,103 @@
+.theme { --paper: #fbf5f0; --ink: #4b312a; --accent: #9a5b49; --display: var(--f-display), serif;
+  --foil-a: #cf9b89; --foil-b: #f3d8cb; --foil-c: #9c5f50;
+  --calm: cubic-bezier(0.45, 0, 0.2, 1);
+  background: var(--paper) url("/einladung/papier.webp"); background-blend-mode: multiply; }
+
+/* All sizes on the cover follow the height, so the letter in the envelope is the
+   same sheet as the finished cover, only smaller: 0.415 of it. */
+.cover { position: relative; height: 100svh; overflow: hidden; text-align: center; }
+.cover img { display: block; max-width: none; }
+.ground, .light, .light img:first-child { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.light { pointer-events: none; }
+.light img:last-child { position: absolute; left: calc(50% - 46svh); top: -8svh; width: 92svh; animation: leaves 19s ease-in-out infinite alternate; }
+@keyframes leaves { from { transform: translate(-3%, -1%) rotate(-1.5deg); } to { transform: translate(4%, 3%) rotate(2.5deg); } }
+
+/* ── envelope: a grid of 900 by 1116, pictures have 130 around them for shadows ── */
+.envelope { position: absolute; left: calc(50% - 17.75svh); top: 32svh; width: 35.5svh; height: 44svh; transform: translateY(0) rotate(-5deg); pointer-events: none; }
+.envelope > img, .side, .side img, .band { position: absolute; }
+.body { left: -14.44%; top: -11.65%; width: 128.89%; }
+.flap { left: -14.44%; top: 0; width: 128.89%; transform-origin: 50% 0; transform: perspective(110svh) rotateX(0deg); }
+.flapInside { left: -14.44%; bottom: 99.9%; width: 128.89%; transform-origin: 50% 100%; transform: perspective(110svh) rotateX(-90deg); }
+
+.side, .end { inset: 0; position: absolute; }
+.side + .side { scale: -1 1; }
+.end { transform-origin: 50% 56%; }
+.band { left: -0.3%; top: 50.4%; width: 50.3%; height: 11.2%; scale: -1 1; background: url("/einladung/altrosa-band.webp") 0 0 / 199% 100% no-repeat; }
+.tail { left: 23.9%; top: 54.75%; width: 30.56%; transform-origin: 85% 3%; }
+.side + .side .tail { rotate: 9deg; }
+.loop { left: 16.67%; top: 44.8%; width: 34.44%; transform-origin: 97% 54%; }
+.side + .side .loop { rotate: -4deg; }
+.knot { left: 43.33%; top: 50.2%; width: 13.33%; }
+
+/* ── letter ── */
+.letter { position: absolute; left: calc(50% - 39.5svh); top: 0; width: 79svh; height: 100svh; display: grid; place-items: center;
+  background: var(--paper) url("/einladung/papier.webp"); background-blend-mode: multiply;
+  transform: translateY(4svh) rotate(-5deg) translateY(0) scale(0.415); }
+.letter::before { content: ""; position: absolute; inset: 0; box-shadow: 0 0 3px rgb(96 52 40 / 0.5), 1svh 2.4svh 6svh rgb(96 52 40 / 0.34); }
+.text { position: relative; width: min(100vw, 79svh); padding: 0 16px 3svh; }
+.text p { font-size: clamp(1rem, 2.5svh, 1.35rem); line-height: 1.5; }
+.photo { position: relative; isolation: isolate; width: min(60vw, 35svh); margin: 2.4svh auto 2.6svh; }
+.photo::before { content: ""; position: absolute; inset: -9px -9px 0; border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); border-bottom: 0; border-radius: 50vw 50vw 0 0; }
+.photo::after { content: ""; position: absolute; z-index: -1; right: -29%; bottom: -3%; width: 50%; aspect-ratio: 420 / 596; background: url("/einladung/rose-linie-1.webp") 0 0 / 100% 100%; rotate: 14deg; }
+.photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 50vw 50vw 0 0; }
+.text h1 { margin: 0 0 0.3em; font: 400 min(11.2vw, 6svh) / 1.05 var(--display); }
+.text h1 i { display: block; font: 400 0.68em / 1.15 var(--f-script), cursive; color: var(--accent); }
+
+.more { position: absolute; left: calc(50% - 11px); bottom: max(3.5svh, 20px); width: 22px; fill: none; stroke: var(--accent); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+
+/* The whole cover is the button, the label only says so. */
+.enter { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.enter span { position: absolute; left: 50%; bottom: max(6svh, 28px); translate: -50% 0; display: grid; place-items: center; min-height: 48px; padding: 0 28px; border-radius: 99px; background: var(--paper); color: var(--ink); box-shadow: 0 5px 20px rgb(90 48 38 / 0.24); font: 1.05rem var(--text); white-space: nowrap; transition: opacity 0.5s; }
+.enter:disabled { pointer-events: none; }
+.enter:disabled span { opacity: 0; }
+.enter:focus-visible { outline: none; }
+.enter:focus-visible span { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* ── opening ── */
+.theme[data-open="true"] {
+  & .loop { animation: slip 1.1s cubic-bezier(0.5, 0, 0.4, 1) 0.1s both; }
+  & .tail { animation: pull 1.1s cubic-bezier(0.5, 0, 0.4, 1) 0.1s both; }
+  & .knot { animation: undo 0.45s ease-in 0.85s both; }
+  & .end { animation: away 1.5s cubic-bezier(0.5, 0, 0.6, 1) 1s both; }
+  & .side + .side .end { animation-delay: 1.14s; }
+  & .flap { animation: lift 0.8s cubic-bezier(0.45, 0, 0.75, 0.6) 1.5s both; }
+  & .flapInside { animation: fold 1s cubic-bezier(0.3, 0.55, 0.4, 1) 2.3s both; }
+  & .letter { animation: rise 3s 2.85s both; }
+  & .letter::before { animation: vanish 0.9s ease-in 4.8s both; }
+  & .envelope { animation: sink 1.7s cubic-bezier(0.5, 0, 0.5, 1) 3.5s both; }
+  & .more { animation: appear 1.2s ease 6s both; opacity: 1; }
+  & .ground { animation: vanish 1.5s ease-in-out 4.3s both; }
+  & .light { animation: vanish 1.5s ease-in-out 4.1s both; }
+}
+@keyframes slip { 80% { opacity: 1; } to { transform: scale(0.12, 0.5); opacity: 0; } }
+@keyframes pull { to { transform: translate(-14%, 9%) rotate(7deg) scaleY(1.22); } }
+@keyframes undo { to { transform: scale(1.25, 0.5); opacity: 0; } }
+@keyframes away { 15% { opacity: 1; } to { transform: translate(-75svh, 16svh) rotate(-16deg); } }
+@keyframes lift { to { transform: perspective(110svh) rotateX(90deg); } }
+@keyframes fold { to { transform: perspective(110svh) rotateX(0deg); } }
+@keyframes rise {
+  from { animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1); }
+  48% { transform: translateY(4svh) rotate(-5deg) translateY(-19svh) scale(0.415); animation-timing-function: var(--calm); }
+  to { transform: none; }
+}
+@keyframes sink { to { transform: translateY(95svh) rotate(-10deg); } }
+@keyframes vanish { to { opacity: 0; } }
+
+/* ── page ── */
+.page { position: relative; }
+.theme [data-part="letter"] h2 { font-size: clamp(2rem, 8.6vw, 3rem); }
+.theme [data-part="when"] { width: calc(100% - 40px); padding: 7.5rem 20px 3.5rem; border-radius: 50vw 50vw 0 0; background: #edcfc2; max-width: 26rem; }
+.theme [data-part="goodbye"] { padding-bottom: 7rem; }
+.theme [data-part="goodbye"] > p:last-child { font: 400 2.5rem / 1.25 var(--f-script), cursive; color: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .light img:last-child { animation: none; }
+  .theme[data-open="true"] {
+    & :is(.loop, .tail, .knot, .end, .flap, .flapInside, .letter::before) { animation: none !important; }
+    & :is(.envelope, .ground, .light) { animation: vanish 0.8s ease both; }
+    & .letter { transform: none; animation: appear 0.8s ease both; }
+  }
+}
+@keyframes appear { from { opacity: 0; } }
+/* Keeps the scrollbar from appearing, and the picture from jumping, on the tap. */
+@media (hover: hover) { .theme { min-height: calc(100svh + 1px); } }

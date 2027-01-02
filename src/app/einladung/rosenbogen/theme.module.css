@@ -1,0 +1,1 @@
+.theme { --display: var(--f-script), cursive; --text: var(--f-text), serif; --name: #7a5a22; --h1: 19.5vw; --h1-max: 4.9rem; --h1-high: 9.9svh; --h2: clamp(2.8rem, 13vw, 3.7rem); --turn: 200deg; }
