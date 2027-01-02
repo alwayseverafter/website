@@ -1,0 +1,50 @@
+/* --d is the slice, --y the height of its middle, --above how far over the
+   screen the cords are tied. The whole thing swings around that point. */
+.opening { --d: min(80vw, 46svh); --y: 42svh; --above: 20svh; --thick: calc(var(--d) * 0.07); position: absolute; inset: 0; }
+.opening .haze { width: 100%; height: 100%; }
+.space { position: absolute; inset: auto 0 0; height: 100svh; perspective: 150svh; perspective-origin: 50% var(--y); }
+.space :is(.swing, .sway, .turn, .disc) { transform-style: preserve-3d; }
+.swing { position: absolute; left: calc(50% - var(--d) / 2); top: calc(var(--above) * -1); width: var(--d); height: calc(var(--above) + var(--y) + var(--d) / 2); transform-origin: 50% 0; }
+.sway, .turn { height: 100%; transform-origin: 50% 0; }
+.sway { animation: sway 5.5s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotateZ(-0.7deg) rotateY(-5deg); } to { transform: rotateZ(0.7deg) rotateY(5deg); } }
+/* On a desk screen it must not outgrow the narrow scene on its way out. */
+@media (min-aspect-ratio: 3 / 4) { .space { perspective: 280svh; } }
+
+.cord, .cord::after { background: url("/einladung/alm-schnur.webp") 50% 100% / 100% auto repeat-y; }
+.cord { position: absolute; left: 30.5%; top: 0; bottom: calc(var(--d) * 0.845); width: 3%; border-radius: 0 0 50% 50%; transform-origin: 50% 100%; transform: translateZ(calc(var(--thick) / 2 + 1px)) rotate(7deg); transform-style: preserve-3d; }
+.cord.second { left: 66.5%; transform: translateZ(calc(var(--thick) / 2 + 1px)) rotate(-7deg); }
+/* A second strip across the first, so the cord keeps its width while it turns. */
+.cord::after { content: ""; position: absolute; inset: 0; transform: rotateY(90deg); }
+
+.disc { position: absolute; inset: auto 0 0; height: var(--d); }
+.disc > * { position: absolute; }
+.front, .back, .bark { inset: 0; width: 100%; height: 100%; }
+.front { transform: translateZ(calc(var(--thick) / 2)); }
+.back { transform: translateZ(calc(var(--thick) / -2)) rotateY(180deg); }
+.bark { transform: translateZ(calc(var(--n) * var(--thick) / 9.5)) rotate(calc(var(--n) * 67deg)) scale(0.99); }
+/* Seen from the side the slice is a strip of bark. */
+.side { left: calc(50% - var(--thick) / 2); width: var(--thick); top: 3%; bottom: 3%; border-radius: 3px; background: url("/einladung/alm-rinde.webp") 50% 50% / auto var(--d); transform: rotateY(90deg); }
+.shade { inset: 3.5%; border-radius: 50%; background: #2a1608; opacity: 0; transform: translateZ(calc(var(--thick) / 2 + 0.5px)); }
+.flowersTop, .flowersFoot { filter: drop-shadow(0 2px 2px rgb(50 28 10 / 0.35)); }
+.flowersTop { right: 1%; top: 3.5%; width: 46%; transform: translateZ(calc(var(--thick) / 2 + 4px)) rotate(180deg); }
+.flowersFoot { left: -3%; bottom: -1%; width: 64%; transform: translateZ(calc(var(--thick) / 2 + 4px)); }
+
+[data-open="true"] > section .opening { visibility: hidden; transition: visibility 0s 5s; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-open="true"] .turn { animation: turn 2.7s cubic-bezier(0.5, 0, 0.25, 1) both; }
+  [data-open="true"] .shade { animation: shade 2.7s cubic-bezier(0.5, 0, 0.25, 1) both; }
+  [data-open="true"] .swing { animation: away 2s 2.2s both; }
+  [data-open="true"] .haze { opacity: 0; transition: opacity 2.6s ease-in-out 2.1s, transform 6s cubic-bezier(0.45, 0, 0.15, 1) 1s; }
+}
+@keyframes turn { to { transform: rotateY(360deg); } }
+@keyframes shade { 22%, 78% { opacity: 0.42; } 50% { opacity: 0.1; } }
+@keyframes away {
+  0% { transform: none; animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1); }
+  34% { transform: rotateX(-8deg); animation-timing-function: cubic-bezier(0.5, 0, 0.7, 0.7); }
+  100% { transform: rotateX(96deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sway { animation: none; }
+  [data-open="true"] > section .opening { opacity: 0; transition: opacity 0.8s, visibility 0s 0.8s; }
+}

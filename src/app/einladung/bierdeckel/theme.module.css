@@ -13,7 +13,8 @@
 .front .note { font: 400 23px var(--f-jost), sans-serif; }
 .back .pencil { font: 400 62px var(--f-pencil), cursive; fill: #4c4a45; }
 .tally { fill: none; stroke: #4c4a45; stroke-width: 4; stroke-linecap: round; }
-.theme [data-part="letter"] h2, .theme [data-part="programme"] h2, .theme [data-part="info"] h2, .theme [data-part="place"] h2 { font-size: clamp(1.8rem, 8vw, 2.7rem); line-height: 1.2; }
+.theme [data-part="scratch"] { --foil-a: #cf9a3c; --foil-b: #f4d894; --foil-c: #96651c; --foil-bit: #1f4a36; --date: #a8321f; --char: 0.72; }
+.theme [data-part="letter"] h2, .theme [data-part="scratch"] h2, .theme [data-part="programme"] h2, .theme [data-part="info"] h2, .theme [data-part="place"] h2 { font-size: clamp(1.8rem, 8vw, 2.7rem); line-height: 1.2; }
 .theme [data-part="when"] { max-width: none; background: #1f4a36; color: #f7f1e2; --accent: #f0c27a; --soft: #cbd6c8; }
 .theme [data-part="info"] dt { font-size: 1.2rem; }
 .theme [data-part="goodbye"] { padding-bottom: 7rem; }

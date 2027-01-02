@@ -1,0 +1,55 @@
+/* Window, ring and shade grow by the same factor on the same clock, so the gold never leaves the edge.
+   The ring is laid out at --big times its size: after the tap it is drawn once, sharp, and only stretched. */
+
+.label { --size: min(86vw, 49svh); --big: 2.6; --mid: 46svh; --ease: cubic-bezier(0.62, 0, 0.3, 1);
+  position: absolute; left: 50%; bottom: 0; width: min(100vw, var(--w)); height: 100svh; translate: -50% 0; overflow: hidden;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='a' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.022 .7' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 .8 1.5 0 0 0 -.62'/%3E%3C/filter%3E%3Cfilter id='b' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7 .022' numOctaves='3' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 .05 0 0 0 0 0 2.2 0 0 0 -.8'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23a)' opacity='.17'/%3E%3Crect width='320' height='320' filter='url(%23b)' opacity='.5'/%3E%3C/svg%3E") 0 0 / 200px,
+    radial-gradient(circle at 42% 34%, #38523a, #20382a 46%, #0e1f17 100%); }
+/* Foil border of the label. */
+.border { position: absolute; inset: 14px; border: 1.5px solid #c9a353; border-radius: 3px; outline: 1px solid rgb(201 163 83 / 0.55); outline-offset: -6px; box-shadow: 0 1px 1px rgb(6 16 9 / 0.6), inset 0 1px 1px rgb(6 16 9 / 0.5); }
+
+.disc, .ring { position: absolute; left: 50%; top: var(--mid); width: var(--size); height: var(--size); margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2); overflow: visible; }
+.disc { transition: opacity 0.8s ease, transform 1.2s ease; }
+.letters { fill: #e3c67e; font: 42px var(--display); letter-spacing: 0.09em; text-anchor: middle; animation: show 1.6s ease 1.5s backwards; }
+.monogram, .sunk { font: 236px var(--display); text-anchor: middle; }
+.monogram { fill: url("#wg-letter"); stroke: #edd596; stroke-width: 2.5; stroke-dasharray: 900; animation: write 2.6s ease-in-out 0.3s backwards, ink 1.4s ease 1.7s backwards; }
+.sunk { fill: #0a1a10; opacity: 0.6; transform: translate(4px, 6px); animation: show 1.4s ease 1.7s backwards; }
+.label .and { font: italic 92px var(--text); }
+
+.window { position: absolute; inset: 0; opacity: 0; clip-path: circle(calc(var(--size) * 0.332) at 50% var(--mid)); }
+.window img { will-change: transform; position: absolute; left: 50%; bottom: 0; width: var(--w); margin-left: calc(var(--w) / -2); transform-origin: 47% 54%; transform: translateY(-8%) scale(1.22); }
+.ring { --size: calc(min(86vw, 49svh) * var(--big)); transform: scale(calc(1 / var(--big))); }
+.ring svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.depth { position: absolute; left: 50%; top: var(--mid); width: calc(var(--size) * 0.664); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; opacity: 0; background: radial-gradient(closest-side, transparent 80%, rgb(20 33 15 / 0.16) 93%, rgb(20 33 15 / 0.55)); }
+
+.sweep { fill: none; stroke: #fff; stroke-width: 70; stroke-dasharray: 1 1.2; animation: draw 2.7s linear 0.3s backwards; }
+.rim { stroke-dasharray: 1 1.2; animation: draw 2.6s cubic-bezier(0.5, 0, 0.3, 1) 0.1s backwards; }
+.pen { fill: none; stroke: #e6ca85; stroke-width: 2.6; stroke-dasharray: 1 1.2; animation: draw 1.1s ease-in-out var(--d) backwards; }
+.detail { animation: show 1s ease calc(var(--d) + 0.6s) backwards; }
+.appear { animation: show 0.7s ease var(--d) backwards; }
+@keyframes draw { from { stroke-dashoffset: 1.1; } to { stroke-dashoffset: 0; } }
+@keyframes write { from { stroke-dashoffset: 900; } to { stroke-dashoffset: 0; } }
+@keyframes ink { from { fill-opacity: 0; } }
+@keyframes show { from { opacity: 0; } }
+
+/* ── after the tap ── */
+[data-open="true"] .disc { opacity: 0; transform: scale(0.96); }
+[data-open="true"] .label { visibility: hidden; transition: visibility 0s 4.85s; }
+[data-open="true"] .window { opacity: 1; transition: opacity 1s ease 0.5s; animation: widen 3.5s var(--ease) 1.3s both; }
+[data-open="true"] .depth { opacity: 1; transition: opacity 1s ease 0.5s; animation: grow 3.5s var(--ease) 1.3s both; }
+[data-open="true"] .window img { transform: none; transition: transform 3.5s var(--ease) 1.3s; }
+[data-open="true"] .ring { will-change: transform; animation: stretch 3.5s var(--ease) 1.3s both, spin 4.4s cubic-bezier(0.5, 0, 0.4, 1) 0.4s both; }
+/* The stems are drawn by now. Left on, their masks would make the browser repaint the ring on every frame. */
+[data-open="true"] .ring [mask] { mask: none; }
+@keyframes widen { to { clip-path: circle(calc(var(--size) * 0.332 * 5.9) at 50% var(--mid)); } }
+@keyframes grow { to { transform: scale(5.9); } }
+@keyframes stretch { to { transform: scale(calc(5.9 / var(--big))); } }
+@keyframes spin { to { rotate: 32deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .label *, [data-open="true"] .window, [data-open="true"] .ring { animation: none; }
+  [data-open="true"] .label { opacity: 0; transition: opacity 0.8s, visibility 0s 0.8s; }
+  [data-open="true"] .label * { transition: none; }
+  [data-open="true"] .window { opacity: 0; }
+  [data-open="true"] .disc { opacity: 1; transform: none; }
+}

@@ -13,7 +13,12 @@ reference sites: no photographs, no song, no artwork.
 | `strauss.webp` | Freestocks.org, https://stocksnap.io/photo/bouquet-flowers-AHMW06F5B5 | CC0 |
 | `parkbank.webp` | Eric Alves, https://stocksnap.io/photo/marriage-wedding-JB4CPU0LCU | CC0 |
 | `gutshaus`, `steg`, `ostsee`, `weinberg`, `alm` (`.webp`) | Generated with Gemini 3.1 Flash Image through Figma, 2 January 2027 | AI-generated, no real place shown |
-| `rosen-*`, `olive-*`, `gras-*`, `wein-*` (`.webp`) | Generated as above, cut out here | AI-generated |
+| `rosen-*`, `olive-*`, `gras-*`, `wein-links`, `wein-rechts` (`.webp`) | Generated as above, cut out here | AI-generated |
+| `rg-*`, `see-*`, `ost-*`, `wein-*`, `alm-*`, `nikah-*` (`.webp`), except those listed on their own | Paintings generated with Gemini (`gemini-nano-banana-3`), 2 January 2027, cut into layers here | AI-generated, no real place shown |
+| `nikah-szene.webp` | Generated as above from the CC0 Schwetzingen photo below; the parts behind the trees on the left are guessed | AI-generated after a real building |
+| `nikah-haus.webp` | The Schwetzingen sketch below, recoloured | Public domain |
+| `papier`, `riss-oben`, `riss-unten`, `see-nebel`, `alm-scheibe*`, `buetten-*` (`.webp`) | Paper, torn edges, mist, wood and wax, computed here | Ours |
+| `altrosa-*.webp` | Envelope, ribbon and light computed here; lining from the Redouté roses above, leaf shadows from `olive-rechts`, photograph from `parkbank` | Public domain, AI-generated (shadows), CC0 (photograph) |
 | `gartenmoschee.webp` | The Schwetzingen photo below with a plain sky | CC0 |
 | `traeumerei.mp3` | R. Schumann, *Träumerei*, op. 15 no. 7, Wikimedia Commons | Public domain |
 | `nikah-bogen.webp` | Redouté roses as above, arch drawn here | Public domain |
@@ -25,6 +30,7 @@ reference sites: no photographs, no song, no artwork.
 Before any commercial use: CC0 waives copyright, not the pictured people's
 personality rights. Clear those, or replace the photographs.
 
-No longer used by any page, kept for now: `rosenbogen`, `rose-linie-2`,
-`heidelberg`, `schloss-heidelberg`, `nikah-bogen`, `schwetzingen`,
-`schwetzingen-skizze`, `see-paar`, `abendlicht`, `strauss`, `parkbank`.
+No longer used directly by any page, kept for now as originals or spares: `gartenmoschee`,
+`gras-*`, `gutshaus`, `heidelberg`, `nikah-bogen`, `olive-*`, `parkbank`, `rose-linie-2`,
+`rosen-*`, `schloss-heidelberg`, `schwetzingen`, `schwetzingen-skizze`, `steg`,
+`wein-links`, `wein-rechts`, `weinberg`.

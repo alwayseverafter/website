@@ -1,0 +1,35 @@
+/* Keeps the date printed in the next section out of view while the guest rubs. */
+section:has(> .ticket) { display: flex; flex-direction: column; justify-content: center; min-height: 100svh; box-sizing: border-box; }
+section:has(> .ticket) > p { text-wrap: balance; }
+
+.ticket { --a: var(--foil-a, var(--accent)); --b: var(--foil-b, color-mix(in srgb, var(--a) 48%, white)); --c: var(--foil-c, color-mix(in srgb, var(--a) 76%, black)); --bit: var(--foil-bit, var(--accent));
+  position: relative; margin: 1.9rem -14px 0; }
+.row { display: grid; grid-template-columns: 1fr 1.3fr 1fr; align-items: center; gap: 7px; outline: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.field { container-type: inline-size; position: relative; aspect-ratio: var(--wide) / 100; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.field:active { cursor: grabbing; }
+.field[data-open="true"] { cursor: auto; touch-action: auto; }
+.field svg, .field canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.field svg { overflow: visible; fill: var(--field, color-mix(in srgb, var(--paper) 55%, white)); stroke: color-mix(in srgb, var(--c) 55%, transparent); stroke-width: 1; filter: drop-shadow(0 2px 3px rgb(30 20 10 / 0.2)); }
+.field span { --size: calc(var(--fit, 80cqi) / (var(--letters) * var(--char, 0.62))); position: absolute; inset: 0; display: grid; place-items: center; color: var(--date, var(--ink)); font-family: var(--display); font-size: min(var(--size), 42cqi); line-height: 1; white-space: nowrap; font-variant-numeric: lining-nums; }
+.field canvas { transition: opacity 0.9s ease; }
+.field[data-open="true"] canvas { opacity: 0; pointer-events: none; }
+.ticket[data-ready="false"] .field span { visibility: hidden; }
+.ticket[data-shape="heart"] .field span { --fit: 70cqi; padding-bottom: 14%; }
+
+/* Button and result share one cell, so nothing moves when they change places. */
+.after { display: grid; align-items: start; justify-items: center; margin: 0.9rem 14px 0; }
+.after > * { grid-area: 1 / 1; transition: opacity 0.8s ease, visibility 0.8s; }
+.result { width: 100%; padding-top: 0.5rem; }
+.after[data-done="false"] .result, .after[data-done="true"] .skip { opacity: 0; visibility: hidden; }
+.after[data-done="true"] .skip { transition-duration: 0.2s; }
+.after[data-done="true"] .result { transition-delay: 0.35s; }
+.skip { min-height: 44px; padding: 0 14px; border: 0; background: none; color: var(--soft); font: inherit; font-size: 1rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; cursor: pointer; }
+.skip:hover { color: var(--ink); }
+.skip:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.air { position: absolute; z-index: 1; inset: -110px -12px -120px; width: calc(100% + 24px); height: calc(100% + 230px); pointer-events: none; }
+.spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .field canvas, .after > * { transition-duration: 0.2s; transition-delay: 0s !important; }
+}

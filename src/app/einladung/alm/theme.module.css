@@ -1,7 +1,15 @@
-.theme { --paper: #f3f1ea; --ink: #26352c; --accent: #8c3b2a; --display: var(--f-display), serif; --names: clamp(3rem, 15.5vw, 6.4rem); --focus-wide: 50% 43%; --title-top: 8svh; }
-.theme [data-part="title"] p { font-size: 1.15rem; }
-.theme [data-part="title"] i, .theme [data-part="letter"] h2 { font-style: italic; }
-/* A plain loden band with one embroidered line. */
-.theme [data-part="when"] { max-width: none; background: #2c4034; color: #f3f1ea; --accent: #e3a08c; --soft: #c7d0c6; border-block: 1px solid #2c4034; outline: 2px dashed #b9573f; outline-offset: -14px; }
-.theme [data-part="programme"] dt { font-family: var(--display); font-size: 1.25rem; line-height: 1.4; }
-.theme [data-part="goodbye"] { padding-bottom: 7rem; }
+.theme { --paper: #f7f2e8; --sheet: #ece5d3; --ink: #2f4034; --soft: #566456; --accent: #943c2a; --name: #2c4a38; --display: var(--f-text), serif; --text: var(--f-text), serif; --size: 1.2rem; --h1: 15.5vw; --h1-max: 4.5rem; --house: 1000 / 497; --wait: 4s;
+  --metal: linear-gradient(105deg, #8a3626 25%, #b9604b 44%, #e0a08c 51%, #b9604b 58%, #8a3626 76%); }
+
+/* The view walks a few steps towards the hut. The hazy copy moves with it. */
+.theme :is([src$="alm-szene.webp"], [src$="alm-dunst.webp"]) { transform-origin: 50% 62%; }
+@media (prefers-reduced-motion: no-preference) {
+  .theme:is([data-open]) img[src$="alm-szene.webp"] { transform: none; transition: transform 6s cubic-bezier(0.45, 0, 0.15, 1) 1s; }
+  .theme[data-open="true"] img:is([src$="alm-szene.webp"], [src$="alm-dunst.webp"]) { transform: scale(1.13); }
+}
+
+/* Vollkorn runs wide and the times are short, so the words get the room. */
+.theme :is([data-part="day"], [data-part="until"]) { padding-inline: 20px; }
+.theme [data-part="day"] dl > div { grid-template-columns: 3.7rem 1fr; gap: 2.4rem; }
+.theme [data-part="day"] [aria-hidden="true"] { left: 4.9rem; }
+.theme [role="timer"] p { font-size: clamp(0.9rem, 4.4vw, 1.05rem); }

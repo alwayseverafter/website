@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { Route } from "./Route";
 import { useCountdown } from "./useCountdown";
 import { useInView } from "./useInView";
 import styles from "./kit.module.css";
@@ -46,7 +47,8 @@ function Countdown({ start }: { start: string }) {
   );
 }
 
-function calendarEntry(start: string, title: string, place: string): string {
+/** A calendar file as a link target. */
+export function calendarEntry(start: string, title: string, place: string): string {
   const stamp = (ms: number) => new Date(ms).toISOString().replace(/[-:]|\.\d+/g, "");
   const text = (s: string) => s.replace(/([,;\\])/g, "\\$1");
   const from = Date.parse(start);
@@ -81,8 +83,7 @@ export function Place({ title, name, lines, query, children }: {
       <h2>{name}</h2>
       <p>{lines.map((l) => <span key={l} className={styles.row}>{l}</span>)}</p>
       {children}
-      <a className={styles.link} target="_blank" rel="noopener noreferrer"
-        href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`}>Auf der Karte ansehen</a>
+      <Route query={query} />
     </Part>
   );
 }

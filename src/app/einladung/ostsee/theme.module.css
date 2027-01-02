@@ -1,12 +1,18 @@
-.theme { --paper: #f7f5ef; --ink: #20384d; --accent: #47708c; --display: var(--f-display), serif; --names: clamp(3.8rem, 21vw, 8rem); --focus-wide: 50% 52%; --plants: 62svh; --title-top: 10svh; }
-/* Grass grows from below, so the pair stands on the bottom edge instead of hanging. */
-.theme [data-part="left"], .theme [data-part="right"] { top: auto; bottom: -4svh; }
-.theme [data-part="left"] { transform-origin: 0 100%; }
-.theme [data-part="right"] { transform-origin: 100% 100%; }
-/* Strandkorb stripes. */
-.theme [data-part="when"] { max-width: none; background: repeating-linear-gradient(90deg, #fff 0 26px, #d9e4ea 26px 52px); }
-.theme [data-part="when"] > * { max-width: 21rem; margin: 0 auto; padding-inline: 20px; background: #fff; }
-.theme [data-part="when"] > :first-child { padding-top: 2rem; }
-.theme [data-part="when"] > h2 { padding-bottom: 0.3em; }
-.theme [data-part="when"] > a { display: flex; justify-content: center; padding-block: 0.8rem 1.6rem; }
-.theme [data-part="goodbye"] { padding-bottom: 7rem; }
+.theme { --paper: #faf6ee; --sheet: #f0e7d8; --ink: #2b465c; --soft: #546a7b; --accent: #3c6480; --name: #24506f; --display: var(--f-display), serif; --text: var(--f-text), serif; --h1: 22vw; --h1-max: 5.8rem; --h1-high: 10.4svh; --h2: clamp(2.3rem, 10.5vw, 3.1rem); --house: 1000 / 716; --start: 1.1; --wait: 2.6s;
+  --metal: linear-gradient(105deg, #335d7b 25%, #6a93ad 44%, #b6cfdb 51%, #6a93ad 58%, #335d7b 76%); }
+
+/* Two linen curtains stir in the wind. The tap draws them aside. */
+.curtains { position: absolute; inset: -2% 0; transition: visibility 0s 4s; }
+.curtains img { position: absolute; left: -3%; top: 0; width: 55%; height: 100%; transform-origin: 0 0; transition: transform 3.6s cubic-bezier(0.55, 0, 0.2, 1) 0.1s; animation: stir 6s ease-in-out infinite alternate; }
+.curtains img:last-child { left: 103%; scale: -1 1; animation-duration: 7.5s; }
+.theme[data-open="true"] .curtains { visibility: hidden; }
+.theme[data-open="true"] .curtains img { transform: translateX(-62%) scaleX(0.42) skewX(7deg); }
+@keyframes stir { from { rotate: 0deg; } to { rotate: -0.7deg; } }
+
+/* The strip of sky and sea where the gulls fly. It moves with the scene on scroll. */
+.gulls { position: absolute; left: 0; top: 40%; width: 100%; height: 20%; pointer-events: none; }
+@supports (animation-timeline: view()) {
+  .gulls { animation: behind linear both; animation-timeline: --cover; animation-range: exit 0% exit 100%; }
+  @keyframes behind { to { transform: translateY(130%); } }
+}
+@media (prefers-reduced-motion: reduce) { .curtains img, .gulls { animation: none; } .curtains { transition: opacity 0.8s, visibility 0s 0.8s; } .theme[data-open="true"] .curtains { opacity: 0; } }

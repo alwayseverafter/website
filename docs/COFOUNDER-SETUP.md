@@ -37,13 +37,13 @@ Then open http://localhost:3000/einladung. It links to all of them.
 | Page | Style |
 |---|---|
 | `/einladung/rosenbogen` | Garden roses and a country house |
-| `/einladung/nikah` | Muslim wedding, olive branches, Arabic calligraphy |
+| `/einladung/nikah` | Muslim wedding, carved door, Arabic calligraphy |
 | `/einladung/seeufer` | Jetty on a misty lake |
 | `/einladung/ostsee` | Baltic beach, northern German tone |
 | `/einladung/weingut` | Vineyard in the Palatinate, schedule as a wine list |
 | `/einladung/alm` | Alpine hut, Bavarian dialect |
 | `/einladung/buetten` | Handmade paper with a wax seal |
-| `/einladung/altrosa` | Arches of cut paper in dusty pink |
+| `/einladung/altrosa` | A letter in a dusty pink envelope, date to scratch off |
 | `/einladung/standesamt` | Berlin registry office, poster type |
 | `/einladung/zeitung` | A wedding newspaper |
 | `/einladung/bierdeckel` | A beer mat that turns over |

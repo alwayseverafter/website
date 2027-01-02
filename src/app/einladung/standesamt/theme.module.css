@@ -14,8 +14,11 @@
 .facts { position: absolute; top: 17.5svh; left: 20px; text-align: left; font-size: 1.02rem; font-weight: 600; line-height: 1.3; }
 .theme [data-part="open"] { background: #17150f; color: #f3f1ec; font-weight: 600; }
 .theme [data-part] h2 { font-weight: 800; font-stretch: 75%; font-size: clamp(2.7rem, 13vw, 5rem); line-height: 0.95; letter-spacing: -0.035em; word-spacing: 0.08em; }
-.theme [data-part="letter"], .theme [data-part="when"], .theme [data-part="place"], .theme [data-part="info"], .theme [data-part="goodbye"] { text-align: left; }
+.theme [data-part="letter"], .theme [data-part="scratch"], .theme [data-part="when"], .theme [data-part="place"], .theme [data-part="info"], .theme [data-part="goodbye"] { text-align: left; }
 .theme [data-part="when"] { max-width: none; background: #f6b8c8; --accent: #17150f; --soft: #17150f; padding-inline: max(26px, calc(50vw - 17rem + 26px)); }
+.theme [data-part="scratch"] { --foil-a: #b9bcc0; --foil-b: #eff1f2; --foil-c: #85898f; --foil-bit: #e4492b; --field: #fffdf9; --char: 0.5; }
+.theme [data-part="scratch"] span { font-weight: 800; font-stretch: 75%; letter-spacing: -0.03em; }
+.theme [data-part="scratch"] button { justify-self: start; padding-left: 0; }
 .theme [data-part] dt { font-weight: 700; font-family: var(--text); }
 .theme [data-part="goodbye"] { max-width: none; padding-block: 5rem 7.5rem; background: #e4492b; padding-inline: max(26px, calc(50vw - 17rem + 26px)); }
 .theme [data-part="goodbye"] > p:last-child { font-weight: 800; font-stretch: 75%; font-size: 3rem; letter-spacing: -0.03em; }

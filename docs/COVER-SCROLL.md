@@ -78,3 +78,45 @@ and moved layers with heavy masks and filters. All three are gone.
 - **A new moving layer:** `composes: move` and give it an `animation-name`.
 - **Never put `overflow: hidden` on the track.** It stops the pinning.
 - Guests who ask their phone for less motion get a still cover.
+
+## Openings
+
+Checked in the browser on 2 January 2027. The agency uses five kinds. Ours follow
+the idea, never the artwork.
+
+| Kind | At webgency | Ours |
+|---|---|---|
+| Sealed envelope, four flaps slide off | Blossom & Oud, Dolce Vita, Vibrant Vows, Minimalist | `buetten` |
+| Letter rises out of an envelope | Dolce Vita, further down | `altrosa` |
+| Round welcome medallion over a dimmed page | Destination Love, Eternal Romance | `alm`, a slice of wood on cords |
+| Monogram ring that draws itself | Royal Gold | `weingut`, a vine ring that becomes a window |
+| Film after the tap | The Sacred Garden | `rosenbogen`, a garden gate, painted and live |
+
+Without a model there: `nikah` (carved door), `seeufer` (mist), `ostsee` (linen
+curtains), `bierdeckel` (beer mat turns), `standesamt` (rings meet), `zeitung`
+(newspaper unfolds).
+
+## Painted invitations
+
+`rosenbogen`, `nikah`, `seeufer`, `ostsee`, `weingut` and `alm` share
+`_kit/Painted.tsx` instead of the pinned cover:
+
+1. The tap opens whatever is passed as `opening`, the view moves in and the names
+   appear. This runs on time, not on scroll.
+2. Everything after that is an ordinary page to scroll. The scene stays behind a
+   little as it leaves, and flowers cover the place where it meets the paper.
+3. Small things keep moving: petals, swaying bouquets, shimmering numbers, and a
+   small picture that travels down the schedule.
+
+All layers share one 9:16 stage, so an opening always fits its scene. The
+travelling picture and the lag of the scene need scroll timelines; without them
+both simply stay in place.
+
+## In every invitation, and in some
+
+- **Every one:** the map and the Google Maps route (`_kit/Route.tsx`). The map
+  loads on a tap only, because loading it sends the guest's address to Google.
+- **Some:** the date to scratch off (`_kit/ScratchDate.tsx`) in `altrosa`,
+  `weingut`, `standesamt` and `bierdeckel`. Their covers keep the date secret.
+- **Some:** a photograph of the couple (`_kit/Photo.tsx`) in `seeufer` and
+  `rosenbogen`, and inside the letter of `altrosa`.

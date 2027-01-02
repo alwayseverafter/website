@@ -9,7 +9,7 @@ const INVITES: [slug: string, names: string, style: string][] = [
   ["weingut", "Katharina & Philipp", "Weingut in der Pfalz"],
   ["alm", "Magdalena & Korbinian", "Auf der Alm"],
   ["buetten", "Clara & Anton", "Büttenpapier und Siegel"],
-  ["altrosa", "Sophie & Maximilian", "Papierbögen in Altrosa"],
+  ["altrosa", "Sophie & Maximilian", "Brief in Altrosa"],
   ["standesamt", "Mira & Jonas", "Standesamt Berlin"],
   ["zeitung", "Frieda & Paul", "Hochzeitszeitung"],
   ["bierdeckel", "Steffi & Basti", "Bierdeckel"],

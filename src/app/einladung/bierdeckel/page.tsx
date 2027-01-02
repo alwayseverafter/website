@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Bevan, Reenie_Beanie } from "next/font/google";
 import { Invite } from "../_kit/Invite";
+import { ScratchDate } from "../_kit/ScratchDate";
 import { Goodbye, GoodToKnow, Letter, Place, Programme, When } from "../_kit/sections";
 import styles from "./theme.module.css";
 
@@ -10,7 +11,7 @@ const pencil = Reenie_Beanie({ subsets: ["latin"], weight: "400", display: "swap
 /* A prototype with an invented couple, so it stays out of search results. */
 export const metadata: Metadata = {
   title: "Steffi & Basti heiraten",
-  description: "Am 7. August 2027 im Wirtshaus bei Bamberg.",
+  description: "Gefeiert wird im Wirtshaus bei Bamberg.",
   robots: { index: false, follow: false },
 };
 
@@ -18,14 +19,14 @@ export const metadata: Metadata = {
 const cover = (
   <div className={styles.cloth}>
     <div className={styles.mat}>
-      <svg className={styles.front} viewBox="0 0 400 400" role="img" aria-label="Steffi und Basti heiraten am 7. August 2027">
+      <svg className={styles.front} viewBox="0 0 400 400" role="img" aria-label="Steffi und Basti heiraten bei Bamberg. Das Datum steht weiter unten zum Freirubbeln.">
         <circle cx="200" cy="200" r="198" className={styles.board} />
         <circle cx="200" cy="200" r="186" className={styles.green} />
         <circle cx="200" cy="200" r="128" className={styles.board} />
         <path id="deckel-oben" d="M200 200m-148 0a148 148 0 0 1 296 0" fill="none" />
         <path id="deckel-unten" d="M200 200m-167 0a167 167 0 0 0 334 0" fill="none" />
         <text className={styles.ring}><textPath href="#deckel-oben" startOffset="50%" textAnchor="middle">Steffi &amp; Basti</textPath></text>
-        <text className={styles.ringSmall}><textPath href="#deckel-unten" startOffset="50%" textAnchor="middle">7. August 2027 · bei Bamberg</textPath></text>
+        <text className={styles.ringSmall}><textPath href="#deckel-unten" startOffset="50%" textAnchor="middle">Datum unten freirubbeln · bei Bamberg</textPath></text>
         <text x="200" y="176" className={styles.big}>Wir</text>
         <text x="200" y="222" className={styles.big}>heiraten!</text>
         <text x="200" y="262" className={styles.note}>Ihr trinkt mit.</text>
@@ -49,6 +50,9 @@ export default function Page() {
           <p>Einer für jedes Jahr. Angefangen hat es auf dem Keller, am Tisch neben der Kastanie, mit der Frage „Ist hier noch frei?“.</p>
           <p>Jetzt zahlen wir die Rechnung und laden euch ein: zu Bier, Schäufele und einer Hochzeit.</p>
         </Letter>
+        <ScratchDate title="Was steht unterm Gold?" hint="Rubbelt die drei Felder frei, dann wisst ihr, wann angestoßen wird." parts={["7.", "August", "2027"]}>
+          <p>Ein Samstag. Ausschlafen könnt ihr am Sonntag.</p>
+        </ScratchDate>
         <When weekday="Samstag" date="7. August 2027" time="Ab 13 Uhr" start="2027-08-07T13:00:00+02:00"
           title="Hochzeit Steffi & Basti" place="Wirtshaus bei Bamberg" />
         <Programme title="Was es gibt" items={[

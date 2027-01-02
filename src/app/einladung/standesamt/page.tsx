@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo } from "next/font/google";
 import { Invite } from "../_kit/Invite";
+import { ScratchDate } from "../_kit/ScratchDate";
 import { Goodbye, GoodToKnow, Letter, Place, Programme, When } from "../_kit/sections";
 import styles from "./theme.module.css";
 
@@ -9,7 +10,7 @@ const display = Archivo({ subsets: ["latin"], axes: ["wdth"], display: "swap", v
 /* A prototype with an invented couple, so it stays out of search results. */
 export const metadata: Metadata = {
   title: "Mira & Jonas heiraten",
-  description: "Am 16. April 2027 im Standesamt Prenzlauer Berg.",
+  description: "Kurz und schmerzlos im Standesamt Prenzlauer Berg.",
   robots: { index: false, follow: false },
 };
 
@@ -22,7 +23,7 @@ const cover = (
       <span className={styles.mira}>Mira</span>
       <span className={styles.jonas}>Jonas</span>
     </h1>
-    <p className={styles.facts}>Fr, 16. April<br />11.20 Uhr<br />Standesamt</p>
+    <p className={styles.facts}>Standesamt.<br />Termin unten<br />freirubbeln</p>
   </div>
 );
 
@@ -34,6 +35,9 @@ export default function Page() {
           <p>Wir heiraten. Standesamt, zwanzig Minuten, drei Unterschriften. Danach Sekt auf dem Gehweg und ein langer Tisch bei unserem Lieblingsitaliener.</p>
           <p>Kein Programm, keine Sitzordnung. Nur ihr und wir.</p>
         </Letter>
+        <ScratchDate shape="square" title="Der Termin" hint="Steht unter dem Silber. Bitte rubbeln, eine Nummer müsst ihr nicht ziehen." parts={["16.", "April", "2027"]}>
+          <p>Ein Freitag. Gilt als Ausrede im Büro.</p>
+        </ScratchDate>
         <When weekday="Freitag" date="16. April 2027" time="11.20 Uhr. Wirklich pünktlich, um 11.40 Uhr sind die Nächsten dran."
           start="2027-04-16T11:20:00+02:00" title="Standesamt Mira & Jonas" place="Standesamt Prenzlauer Berg, Berlin" />
         <Programme title="Wann wo" items={[
