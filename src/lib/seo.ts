@@ -1,5 +1,6 @@
 import type { Couple, OpenerId, ThemeId } from "@/invite/types";
 import { isSellableTheme, THEME_IDS } from "@/invite/types";
+import { upcoming } from "./sample-date";
 
 /**
  * Shared metadata and the editorial content behind /styles.
@@ -96,7 +97,7 @@ export const THEME_COPY: Record<ThemeId, ThemeCopy> = {
     },
     opener: "veil",
     openerName: "The veil",
-    sample: { a: "Elena", b: "Matthias", date: "2026-06-13" },
+    sample: { a: "Elena", b: "Matthias", date: upcoming("06-13") },
     spec: {
       paper: "Paper white",
       ink: "Near black, warm",
@@ -135,7 +136,7 @@ export const THEME_COPY: Record<ThemeId, ThemeCopy> = {
     },
     opener: "envelope",
     openerName: "The envelope",
-    sample: { a: "Isabel", b: "Tomás", date: "2027-05-22" },
+    sample: { a: "Isabel", b: "Tomás", date: upcoming("05-22") },
     spec: {
       paper: "Warm blush",
       ink: "Deep wine",
@@ -174,7 +175,7 @@ export const THEME_COPY: Record<ThemeId, ThemeCopy> = {
     },
     opener: "direct",
     openerName: "Direct",
-    sample: { a: "Camille", b: "Yves", date: "2026-11-07" },
+    sample: { a: "Camille", b: "Yves", date: upcoming("11-07") },
     spec: {
       paper: "Matte black",
       ink: "Warm silver",
@@ -213,7 +214,7 @@ export const THEME_COPY: Record<ThemeId, ThemeCopy> = {
     },
     opener: "envelope",
     openerName: "The envelope",
-    sample: { a: "Nora", b: "Ilan", date: "2027-04-18" },
+    sample: { a: "Nora", b: "Ilan", date: upcoming("04-18") },
     spec: {
       paper: "Undyed linen",
       ink: "Warm brown",
@@ -252,7 +253,7 @@ export const THEME_COPY: Record<ThemeId, ThemeCopy> = {
     },
     opener: "foil",
     openerName: "The foil",
-    sample: { a: "Charlotte", b: "Henry", date: "2027-09-11" },
+    sample: { a: "Charlotte", b: "Henry", date: upcoming("09-11") },
     spec: {
       paper: "Cream",
       ink: "Antique gold",
@@ -291,7 +292,7 @@ export const THEME_COPY: Record<ThemeId, ThemeCopy> = {
     },
     opener: "direct",
     openerName: "Direct",
-    sample: { a: "Sofia", b: "Arjun", date: "2027-06-05" },
+    sample: { a: "Sofia", b: "Arjun", date: upcoming("06-05") },
     spec: {
       paper: "Stone",
       ink: "Garden green",
@@ -330,7 +331,7 @@ export const THEME_COPY: Record<ThemeId, ThemeCopy> = {
     },
     opener: "veil",
     openerName: "The veil",
-    sample: { a: "Mei", b: "Jonah", date: "2027-03-27" },
+    sample: { a: "Mei", b: "Jonah", date: upcoming("03-27") },
     spec: {
       paper: "Cool blue white",
       ink: "Slate",
@@ -369,7 +370,7 @@ export const THEME_COPY: Record<ThemeId, ThemeCopy> = {
     },
     opener: "foil",
     openerName: "The foil",
-    sample: { a: "Priya", b: "Daniel", date: "2027-08-14" },
+    sample: { a: "Priya", b: "Daniel", date: upcoming("08-14") },
     spec: {
       paper: "Cool black",
       ink: "Cool white",

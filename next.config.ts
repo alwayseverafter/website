@@ -19,6 +19,8 @@ const UNSELLABLE = THEME_IDS.filter(
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  /* Inlined into server and browser alike. See src/lib/sample-date.ts. */
+  env: { AEA_BUILD_DAY: new Date().toISOString().slice(0, 10) },
   images: { formats: ["image/avif", "image/webp"] },
   /**
    * Turbopack refuses to trace a node_modules symlink that resolves outside the

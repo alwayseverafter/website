@@ -2,6 +2,7 @@
 
 import { useCallback, useSyncExternalStore } from "react";
 import { THEME_IDS, type Couple, type ThemeId } from "@/invite/types";
+import { BUILD_DAY, upcoming } from "./sample-date";
 
 /**
  * The couple a visitor has typed into The Mirror.
@@ -20,15 +21,26 @@ import { THEME_IDS, type Couple, type ThemeId } from "@/invite/types";
 
 const KEY = "aea.couple";
 
+const SAMPLE_DAY = "12-15";
+
 export const SAMPLE: Couple = {
   a: "Max",
   b: "Lena",
-  date: "2026-12-15",
+  date: upcoming(SAMPLE_DAY),
   theme: "atelier-blanc",
 };
 
 function isThemeId(v: unknown): v is ThemeId {
   return typeof v === "string" && (THEME_IDS as readonly string[]).includes(v);
+}
+
+/**
+ * Typing only the names stores the sample's date beside them, so an expired
+ * sample date outlives the deploy that replaced it. Only a past one is swapped:
+ * a couple may really be marrying on that day in a year still to come.
+ */
+function isExpiredSample(date: string): boolean {
+  return date.endsWith(`-${SAMPLE_DAY}`) && date < BUILD_DAY;
 }
 
 /** Parses defensively: storage is user-writable and outlives any deploy. */
@@ -43,7 +55,7 @@ export function parseCouple(raw: string | null): Couple | null {
     return {
       a: o.a.slice(0, 40),
       b: o.b.slice(0, 40),
-      date: o.date,
+      date: isExpiredSample(o.date) ? SAMPLE.date : o.date,
       theme: isThemeId(o.theme) ? o.theme : SAMPLE.theme,
     };
   } catch {
