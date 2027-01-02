@@ -12,6 +12,9 @@ reference sites: no photographs, no song, no artwork.
 | `abendlicht.webp` | Freestocks.org, https://stocksnap.io/photo/wedding-bride-GI154PSYGF | CC0 |
 | `strauss.webp` | Freestocks.org, https://stocksnap.io/photo/bouquet-flowers-AHMW06F5B5 | CC0 |
 | `parkbank.webp` | Eric Alves, https://stocksnap.io/photo/marriage-wedding-JB4CPU0LCU | CC0 |
+| `gutshaus`, `steg`, `ostsee`, `weinberg`, `alm` (`.webp`) | Generated with Gemini 3.1 Flash Image through Figma, 2 January 2027 | AI-generated, no real place shown |
+| `rosen-*`, `olive-*`, `gras-*`, `wein-*` (`.webp`) | Generated as above, cut out here | AI-generated |
+| `gartenmoschee.webp` | The Schwetzingen photo below with a plain sky | CC0 |
 | `traeumerei.mp3` | R. Schumann, *Träumerei*, op. 15 no. 7, Wikimedia Commons | Public domain |
 | `nikah-bogen.webp` | Redouté roses as above, arch drawn here | Public domain |
 | `schwetzingen.webp` | *Minarets of Moschee Schwetzingen (2)*, Wikimedia Commons, retouched here | CC0 |
@@ -21,3 +24,7 @@ reference sites: no photographs, no song, no artwork.
 
 Before any commercial use: CC0 waives copyright, not the pictured people's
 personality rights. Clear those, or replace the photographs.
+
+No longer used by any page, kept for now: `rosenbogen`, `rose-linie-2`,
+`heidelberg`, `schloss-heidelberg`, `nikah-bogen`, `schwetzingen`,
+`schwetzingen-skizze`, `see-paar`, `abendlicht`, `strauss`, `parkbank`.

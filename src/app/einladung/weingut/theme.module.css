@@ -1,0 +1,11 @@
+.theme { --paper: #f4f1e6; --ink: #2f3520; --accent: #6b7232; --display: var(--f-display), serif; --names: clamp(2.9rem, 14.5vw, 6.2rem); --focus-wide: 50% 62%; --plants: 84svh; --parted: 52%; }
+.theme [data-part="card"] { margin-inline: 14px; padding-inline: 20px; border: 1px solid #b3ae87; background: #fbf9f1; }
+.theme [data-part="card"] h2 { margin-bottom: 0; }
+.wines { margin: 1.8rem 0 0; padding: 0; list-style: none; text-align: left; }
+.wines li { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: baseline; padding: 0.9rem 0; }
+.wines li + li { border-top: 1px dotted #a8a37a; }
+.wines b { font: 400 1.35rem / 1.3 var(--display); }
+.wines span { color: var(--accent); }
+.wines small { grid-column: 1 / -1; font-size: 1rem; line-height: 1.5; color: var(--soft); }
+.theme [data-part="goodbye"] { max-width: none; background: #39401f; color: #f4f1e6; padding-bottom: 7rem; }
+@media (min-width: 36rem) { .theme [data-part="card"] { margin-inline: auto; padding-inline: 48px; } }

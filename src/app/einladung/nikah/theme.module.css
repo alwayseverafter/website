@@ -1,0 +1,7 @@
+.theme { --paper: #f6f2e8; --ink: #173a31; --accent: #8a6a24; --display: var(--f-display), serif; --names: clamp(3.4rem, 18vw, 7rem); --focus-wide: 50% 58%; --plants: 80svh; }
+.theme [data-part="open"] { background: #173a31; color: #f6f2e8; }
+.theme .arabic { font-family: var(--f-arabic), serif; font-size: clamp(2rem, 9vw, 2.9rem); line-height: 1.7; color: var(--accent); }
+.theme .verse { font-family: var(--display); font-size: 1.5rem; line-height: 1.45; text-wrap: balance; }
+.theme [data-part="families"] h2 { margin: 0.8em 0 0; font-size: 2rem; }
+.theme [data-part="when"] { max-width: none; background: #173a31; color: #f6f2e8; --accent: #dcbf7c; --soft: #c5d1c6; }
+.theme [data-part="goodbye"] { padding-bottom: 7rem; }

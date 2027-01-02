@@ -1,0 +1,6 @@
+.theme { --paper: #eef0ee; --ink: #1d2a2d; --accent: #4d6a68; --display: var(--f-display), serif; --focus-wide: 50% 21%; --names: clamp(2.7rem, 13.5vw, 5.4rem); --title-top: 7svh; }
+.theme [data-part="title"] h1 { font-weight: 300; letter-spacing: -0.03em; }
+.theme [data-part="letter"], .theme [data-part="place"], .theme [data-part="info"], .theme [data-part="when"] { text-align: left; }
+.theme [data-part="letter"] h2 { font-style: italic; }
+.theme [data-part="goodbye"] { max-width: none; padding-block: 6rem 7.5rem; background: #1d2a2d; color: #eef0ee; }
+.theme [data-part="goodbye"] p { max-width: 26rem; margin-inline: auto; }

@@ -1,0 +1,20 @@
+.theme { --paper: #f7f1e2; --ink: #23352a; --accent: #a8321f; --display: var(--f-display), serif; }
+.cloth { position: absolute; inset: 0; display: grid; place-items: center; padding-bottom: 8svh; perspective: 1600px; background-color: #fbf7ef; background-image: linear-gradient(90deg, rgb(178 44 34 / 0.55) 50%, transparent 50%), linear-gradient(rgb(178 44 34 / 0.55) 50%, transparent 50%); background-size: 64px 64px; }
+.mat { composes: move from "../_kit/kit.module.css"; animation-name: turn; position: relative; width: min(84vw, 56svh); aspect-ratio: 1; transform-style: preserve-3d; }
+@keyframes turn { from { transform: rotateZ(-8deg); } 55% { transform: rotateZ(4deg) rotateY(180deg); } to { transform: rotateZ(4deg) rotateY(180deg) scale(2.4); } }
+.front, .back { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; backface-visibility: hidden; filter: drop-shadow(0 7px 9px rgb(60 20 10 / 0.38)); }
+.back { transform: rotateY(180deg); }
+.board { fill: #f7f1e2; }
+.green { fill: #1f4a36; }
+.front text, .back text { text-anchor: middle; fill: #23352a; }
+.front .ring { font: 400 41px var(--display); fill: #f7f1e2; }
+.front .ringSmall { font: 500 21px var(--f-jost), sans-serif; fill: #f7f1e2; letter-spacing: 0.04em; }
+.front .big { font: 400 43px var(--display); fill: #a8321f; }
+.front .note { font: 400 23px var(--f-jost), sans-serif; }
+.back .pencil { font: 400 62px var(--f-pencil), cursive; fill: #4c4a45; }
+.tally { fill: none; stroke: #4c4a45; stroke-width: 4; stroke-linecap: round; }
+.theme [data-part="letter"] h2, .theme [data-part="programme"] h2, .theme [data-part="info"] h2, .theme [data-part="place"] h2 { font-size: clamp(1.8rem, 8vw, 2.7rem); line-height: 1.2; }
+.theme [data-part="when"] { max-width: none; background: #1f4a36; color: #f7f1e2; --accent: #f0c27a; --soft: #cbd6c8; }
+.theme [data-part="info"] dt { font-size: 1.2rem; }
+.theme [data-part="goodbye"] { padding-bottom: 7rem; }
+.theme [data-part="goodbye"] > p:last-child { font: 400 3.2rem / 1 var(--f-pencil), cursive; }

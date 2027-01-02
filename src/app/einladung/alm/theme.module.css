@@ -1,0 +1,7 @@
+.theme { --paper: #f3f1ea; --ink: #26352c; --accent: #8c3b2a; --display: var(--f-display), serif; --names: clamp(3rem, 15.5vw, 6.4rem); --focus-wide: 50% 43%; --title-top: 8svh; }
+.theme [data-part="title"] p { font-size: 1.15rem; }
+.theme [data-part="title"] i, .theme [data-part="letter"] h2 { font-style: italic; }
+/* A plain loden band with one embroidered line. */
+.theme [data-part="when"] { max-width: none; background: #2c4034; color: #f3f1ea; --accent: #e3a08c; --soft: #c7d0c6; border-block: 1px solid #2c4034; outline: 2px dashed #b9573f; outline-offset: -14px; }
+.theme [data-part="programme"] dt { font-family: var(--display); font-size: 1.25rem; line-height: 1.4; }
+.theme [data-part="goodbye"] { padding-bottom: 7rem; }

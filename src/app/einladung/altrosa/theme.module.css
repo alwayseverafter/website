@@ -1,0 +1,22 @@
+.theme { --paper: #fbf5f0; --ink: #4b312a; --accent: #9a5b49; --display: var(--f-display), serif; }
+.wall { position: absolute; inset: 0; background: #a9604c; }
+.arch { composes: move from "../_kit/kit.module.css"; position: absolute; left: 50%; bottom: -2px; translate: -50% 0; transform-origin: 50% 70%; border-radius: 50vw 50vw 0 0; }
+.first { width: min(92vw, 56svh); height: 91svh; background: #cf9481; box-shadow: inset 0 12px 30px rgb(75 35 22 / 0.42); animation-name: throughFirst; }
+.second { width: min(80vw, 49svh); height: 84svh; background: #e6bfae; box-shadow: inset 0 10px 26px rgb(110 55 38 / 0.38); animation-name: throughSecond; }
+.third { width: min(68vw, 42svh); height: 77svh; background: #fbf5f0; box-shadow: inset 0 9px 22px rgb(130 75 55 / 0.34); animation-name: throughThird; }
+@keyframes throughFirst { to { transform: scale(3.4); } }
+@keyframes throughSecond { to { transform: scale(3); } }
+@keyframes throughThird { to { transform: scale(2.7); } }
+.title { composes: move from "../_kit/kit.module.css"; position: absolute; inset: 37svh 0 auto; animation-name: up; }
+@keyframes up { 55% { opacity: 1; } 85%, 100% { opacity: 0; } to { transform: translateY(-22svh); } }
+.title p { font-size: 1.05rem; line-height: 1.5; }
+.title h1 { display: flex; flex-direction: column; margin: 0.35em 0 0.4em; font: 400 clamp(2.3rem, 11.4vw, 3.6rem) / 1.05 var(--display); }
+.title i { font: 400 0.8em / 1.3 var(--f-script), cursive; color: var(--accent); }
+.flowers { composes: move from "../_kit/kit.module.css"; position: absolute; right: -5vw; bottom: -9svh; height: 60svh; transform-origin: 100% 100%; animation-name: aside; pointer-events: none; }
+.flowers img { display: block; height: 100%; rotate: -14deg; }
+@keyframes aside { to { transform: translate(70%, 20%) rotate(22deg) scale(1.3); } }
+.theme [data-part="letter"] h2 { font-size: clamp(2rem, 8.6vw, 3rem); }
+.theme [data-part="when"] { width: calc(100% - 40px); padding: 7.5rem 20px 3.5rem; border-radius: 50vw 50vw 0 0; background: #edcfc2; max-width: 26rem; }
+.theme [data-part="goodbye"] { padding-bottom: 7rem; }
+.theme [data-part="goodbye"] > p:last-child { font: 400 2.5rem / 1.25 var(--f-script), cursive; color: var(--accent); }
+@media (min-width: 48rem) { .flowers { right: calc(50% - 44svh); } }

@@ -54,38 +54,27 @@ page. We put it on the **cover**, which every guest sees.
 
 | Part | File |
 |---|---|
-| Scroll position to two numbers | `src/app/einladung/_shared/coverProgress.ts` (tested) |
-| Writes those numbers on the page | `src/app/einladung/_shared/useCoverScroll.ts` |
-| Rose arch and nikah movement | "cover" block in `rosenbogen/rosenbogen.module.css` |
-| Lakeside movement | "cover" block in `seeufer/seeufer.module.css` |
+| Cover, opening tap, music | `src/app/einladung/_kit/Invite.tsx` |
+| All shared movement and layout | `src/app/einladung/_kit/kit.module.css` |
+| Opening glide, and the fallback for older browsers | `src/app/einladung/_kit/useCover.ts` |
+| Movement of one design | `theme.module.css` in its folder |
 
-The cover sits in a taller wrapper (the *track*) and is pinned to the screen.
-The extra height is the scroll distance for the effect. `--p` goes from 0 to 1
-while the cover is pinned, `--q` from 0 to 1 while it leaves.
+The cover sits in a taller wrapper (the *track*) and stays pinned. The page
+slides over it and begins as a transparent fade, so there is never an edge.
 
-| Layer | Rose arch and nikah | Lakeside |
-|---|---|---|
-| Front | Arch splits and parts left and right, 46% each way | Invitation line sinks out |
-| Middle | Couple grows 42% | Names shrink 16% and rise |
-| Back | Castle or mosque grows 16% | Photo pushes in 20% |
-| While leaving | Background lags by 14% | Photo lags by 16% |
-| Pinned for | 80% of a screen | 70% of a screen |
+Each layer has ordinary CSS keyframes. `animation-timeline` ties them to the
+scroll position, so the browser moves them without running our code. Browsers
+without it get the same keyframes, held in place by `--p` from `useCover.ts`.
 
-On the lakeside page the opening glide now plays this once by itself, in 4.2s
-instead of 2.2s. Any touch stops it.
+### Why it is smooth now
+
+The first version snapped from screen to screen, ran our code on every frame,
+and moved layers with heavy masks and filters. All three are gone.
 
 ### Changing it
 
-- **Longer or shorter:** `.track` height. `180cqh` means 80% of a screen pinned.
-- **Stronger or calmer:** the number next to `var(--p)` on that layer.
-- **Use `translate`, `scale` and `rotate`,** not `transform`. The opening
-  animations already use `transform` and would win.
+- **Longer or shorter:** the height of `.track[data-open="true"]`.
+- **Stronger or calmer:** the keyframes, for example `partLeft`.
+- **A new moving layer:** `composes: move` and give it an `animation-name`.
 - **Never put `overflow: hidden` on the track.** It stops the pinning.
-- Guests who ask their phone for less motion get the still cover.
-
-### For a new invitation
-
-Split the art into a front, middle and back layer. The depth comes from layers
-moving by different amounts. The lakeside photo is a single picture, so it can
-only zoom. Cutting the couple out from the lake would give it the same depth as
-the rose arch.
+- Guests who ask their phone for less motion get a still cover.

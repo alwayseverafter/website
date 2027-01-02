@@ -1,0 +1,27 @@
+.theme { --paper: #f1ece0; --ink: #1f1d19; --accent: #5d564a; --display: var(--f-display), serif; --text: var(--f-display), serif; }
+.desk { position: absolute; inset: 0; display: grid; place-items: center; padding-bottom: 6svh; background: #6f7f78; }
+.issue { composes: move from "../_kit/kit.module.css"; animation-name: unroll; width: min(86vw, 62svh, 520px); perspective: 1400px; container-type: inline-size; transform-origin: 50% 40%; }
+@keyframes unroll { from { transform: translateY(13svh) rotate(-6deg); } 55% { transform: none; } to { transform: scale(1.35); } }
+.upper, .lower { padding: 18px 16px; background: #f1ece0; }
+.upper { position: relative; box-shadow: 0 10px 26px rgb(20 28 24 / 0.34); }
+.lower { composes: move from "../_kit/kit.module.css"; animation-name: unfold; display: grid; grid-template-columns: 38% 1fr; gap: 14px; padding-top: 14px; text-align: left; transform-origin: 50% 0; box-shadow: 0 14px 26px rgb(20 28 24 / 0.28); background: linear-gradient(#d9d3c5, #f1ece0 26px); }
+@keyframes unfold { from { transform: rotateX(-92deg); } 50%, to { transform: none; } }
+.masthead { font: 700 13cqw / 1.05 var(--f-masthead), serif; white-space: nowrap; }
+.dateline { display: flex; justify-content: space-between; margin: 10px 0 14px !important; padding: 5px 0; border: solid var(--ink); border-width: 1px 0 3px; font-size: 0.86rem; }
+.issue h1 { font: 700 11cqw / 1.02 var(--display); letter-spacing: -0.02em; text-wrap: balance; }
+.lead { margin-top: 10px !important; font-size: 1.08rem; font-style: italic; line-height: 1.35; }
+.lower figure { margin: 0; }
+.lower img { width: 100%; filter: brightness(0) opacity(0.85); }
+.lower figcaption { font-size: 0.82rem; font-style: italic; line-height: 1.25; }
+.lower > p { font-size: 1rem; line-height: 1.38; hyphens: auto; }
+.theme [data-part="letter"], .theme [data-part="weather"], .theme [data-part="ads"], .theme [data-part="place"] { text-align: left; }
+.theme [data-part] h2 { font-weight: 700; letter-spacing: -0.015em; }
+.theme [data-part="letter"] p { hyphens: auto; }
+/* Column rules between the articles, double where a new page would begin. */
+.theme [data-part] + [data-part] { position: relative; padding-top: 3.5rem; }
+.theme [data-part] + [data-part]::before { content: ""; display: block; width: 100%; height: 4px; margin-bottom: 2.6rem; border: solid var(--ink); border-width: 2px 0 1px; opacity: 1; transform: none; }
+.ads { display: grid; gap: 14px; }
+.ads p { margin: 0 !important; padding: 14px 16px; border: 1px solid var(--ink); font-size: 1.05rem; line-height: 1.45; }
+.ads b { display: block; font-size: 1.2rem; }
+.theme [data-part="goodbye"] { padding-bottom: 7rem; }
+@media (min-width: 36rem) { .ads { grid-template-columns: 1fr 1fr; } }

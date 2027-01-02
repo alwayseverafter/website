@@ -1,0 +1,5 @@
+.theme { --paper: #f5f0e6; --ink: #33251f; --accent: #8e1f2b; --display: var(--f-display), serif; --focus-wide: 50% 46%; --plants: 88svh; }
+.theme [data-part="title"] i { color: var(--accent); }
+.theme [data-part="when"] { max-width: none; background: #7c1a26; color: #fbf1e6; --accent: #f0b9b2; --soft: #f0d3cb; }
+.theme [data-part="programme"] { padding-top: 5.5rem; }
+.theme [data-part="goodbye"] { padding-bottom: 7rem; }
