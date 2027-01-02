@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { MusicIcon } from "../_shared/MusicIcon";
 import { twoDigits, useCountdown } from "../_shared/useCountdown";
+import { useCoverScroll } from "../_shared/useCoverScroll";
 import { useInView } from "../_shared/useInView";
 import { useMusic } from "../_shared/useMusic";
 import { burst, drift } from "./petals";
@@ -11,7 +12,7 @@ import styles from "./seeufer.module.css";
 const WEDDING = "2027-09-04T15:00:00+02:00";
 /** Share of the cover still visible when the opening glide stops. */
 const KEEP_COVER = 0.45;
-const GLIDE_MS = 2200;
+const GLIDE_MS = 4200;
 
 const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const buzz = (ms: number) => navigator.vibrate?.(ms);
@@ -21,13 +22,14 @@ const route = (q: string) => `https://www.google.com/maps/dir/?api=1&destination
 export function SeeuferInvite() {
   const [open, setOpen] = useState(false);
   const { audio, playing, start, toggle } = useMusic();
-  const cover = useRef<HTMLElement>(null);
+  const track = useCoverScroll(open);
+  const cover = useRef<HTMLDivElement>(null);
   const petals = useRef<HTMLDivElement>(null);
   const left = useCountdown(WEDDING);
 
   useCoverPull(cover, open);
   usePetalsOnScroll(petals, open);
-  useGlide(cover, open);
+  useGlide(track, open);
 
   function onOpen() {
     setOpen(true);
@@ -38,7 +40,8 @@ export function SeeuferInvite() {
 
   return (
     <div className={styles.root}>
-      <section ref={cover} className={styles.cover} data-open={open}>
+      <section ref={track} className={styles.track} data-open={open}>
+      <div ref={cover} className={styles.cover} data-open={open}>
         <div className={styles.coverPhoto}>
           {/* eslint-disable-next-line @next/next/no-img-element -- already sized and compressed */}
           <img src="/einladung/see-paar.webp" alt="Brautpaar sitzt auf einem Steg am See" fetchPriority="high" />
@@ -52,6 +55,7 @@ export function SeeuferInvite() {
             <i aria-hidden="true" />
           </button>
         </div>
+      </div>
       </section>
 
       {open ? (
@@ -190,10 +194,10 @@ function Location({ tag, date, name, lines, query }: {
 
 /* ---------------------------------------------------------------- motion -- */
 
-/** Once open, scrolls the cover part way off so the date peeks in. Any touch cancels it. */
-function useGlide(cover: React.RefObject<HTMLElement | null>, open: boolean) {
+/** Once open, plays the cover scroll by itself and stops with the date peeking in. Any touch cancels it. */
+function useGlide(track: React.RefObject<HTMLElement | null>, open: boolean) {
   useEffect(() => {
-    const el = cover.current;
+    const el = track.current;
     if (!open || !el || calm()) return;
     let raf = 0;
     const from = window.scrollY;
@@ -216,7 +220,7 @@ function useGlide(cover: React.RefObject<HTMLElement | null>, open: boolean) {
       stop();
       for (const e of events) window.removeEventListener(e, stop);
     };
-  }, [cover, open]);
+  }, [track, open]);
 }
 
 /** Dragging the closed cover lifts it a little, then it springs back. */

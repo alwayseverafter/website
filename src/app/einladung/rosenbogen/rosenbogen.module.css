@@ -61,7 +61,20 @@
 .doors[data-open="true"] .tap { opacity: 0; animation: none; }
 @keyframes pulse { 50% { transform: scale(1.04); opacity: 0.75; } }
 
-/* cover */
+/* cover. Scroll is the play head: useCoverScroll writes --p while the cover is
+   pinned and --q while it leaves. The individual translate, scale and rotate
+   properties are used because the opening animations already own transform. */
+.track { --p: 0; --q: 0; position: relative; height: 180cqh; scroll-snap-align: start; scroll-snap-stop: always; }
+.track > .cover { position: sticky; top: 0; scroll-snap-align: none; }
+/* Each half stays solid past the middle, so the seam is invisible at rest and soft once parted. */
+.archLeft { mask-image: linear-gradient(90deg, #000 50%, transparent 66%); translate: calc(var(--p) * -46%) calc(var(--p) * -3%); rotate: calc(var(--p) * 5deg); }
+.archRight { mask-image: linear-gradient(270deg, #000 50%, transparent 66%); translate: calc(var(--p) * 46%) calc(var(--p) * -3%); rotate: calc(var(--p) * -5deg); }
+.coverImg { transform-origin: 50% 88%; scale: calc(1 + var(--p) * 0.16); translate: 0 calc(var(--q) * 14%); }
+.cover .couple { transform-origin: 50% 100%; scale: calc(1 + var(--p) * 0.42); }
+.cover .coverText { translate: 0 calc(var(--p) * -5cqh); }
+.cover .down { translate: 0 calc(var(--p) * 300%); }
+.track[data-moving="true"] :is(.arch, .coverImg, .couple) { will-change: translate, scale; }
+@media (prefers-reduced-motion: reduce) { .track { height: 100cqh; } }
 .coverImg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; pointer-events: none; }
 /* Roses hang from the top and the castle stands on the bottom, so short phones crop only the sky between. */
 .arch { position: absolute; top: 0; left: 0; width: 100%; pointer-events: none; transform-origin: 50% 0; }

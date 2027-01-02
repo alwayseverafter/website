@@ -69,6 +69,7 @@ When you like the result, say: "Commit this and push my branch." You need write 
 | Words, photos and sections (lakeside) | `src/app/einladung/seeufer/SeeuferInvite.tsx` |
 | Colours, sizes, animation (rose arch and nikah) | `src/app/einladung/rosenbogen/rosenbogen.module.css` |
 | Colours, sizes, animation (lakeside) | `src/app/einladung/seeufer/seeufer.module.css` |
+| How the cover moves while scrolling | The "cover" block in both `.module.css` files. See `docs/COVER-SCROLL.md` |
 | Fonts | `page.tsx` in each invitation folder |
 | The drawn couple | `src/app/einladung/rosenbogen/Couple.tsx` |
 | Pictures and music files | `public/einladung/` |

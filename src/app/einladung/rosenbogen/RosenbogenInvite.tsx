@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { MusicIcon } from "../_shared/MusicIcon";
 import { twoDigits, useCountdown } from "../_shared/useCountdown";
+import { useCoverScroll } from "../_shared/useCoverScroll";
 import { useInView } from "../_shared/useInView";
 import { useMusic } from "../_shared/useMusic";
 import { LineCouple, PaintedCouple } from "./Couple";
@@ -29,6 +30,7 @@ export function RosenbogenInvite({ content }: { content: InviteContent }) {
   const [open, setOpen] = useState(false);
   const [doorsGone, setDoorsGone] = useState(false);
   const { audio, playing, start, toggle } = useMusic();
+  const track = useCoverScroll(open);
   const letter = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -41,11 +43,15 @@ export function RosenbogenInvite({ content }: { content: InviteContent }) {
     <div className={styles.stage} data-theme={content.theme}>
       <div className={styles.card}>
         <main className={styles.snap} data-locked={!open}>
-          <section className={`${styles.section} ${styles.cover}`} data-open={open} inert={!open}>
+          <section ref={track} className={styles.track} inert={!open}>
+          <div className={`${styles.section} ${styles.cover}`} data-open={open}>
             {/* eslint-disable-next-line @next/next/no-img-element -- already sized and compressed */}
             <img className={styles.coverImg} src={content.images.background} alt="" fetchPriority="high" />
+            {/* One picture shown twice, each cut to its half, so the arch can part. */}
             {/* eslint-disable-next-line @next/next/no-img-element -- already sized and compressed */}
-            <img className={styles.arch} src={content.images.arch} alt="" fetchPriority="high" />
+            <img className={`${styles.arch} ${styles.archLeft}`} src={content.images.arch} alt="" fetchPriority="high" />
+            {/* eslint-disable-next-line @next/next/no-img-element -- already sized and compressed */}
+            <img className={`${styles.arch} ${styles.archRight}`} src={content.images.arch} alt="" fetchPriority="high" />
             <PaintedCouple className={styles.couple} covered={content.theme === "nikah"} />
             <div className={styles.petals} aria-hidden="true">
               {PETALS.map(([left, dur, delay, size]) => (
@@ -66,6 +72,7 @@ export function RosenbogenInvite({ content }: { content: InviteContent }) {
               <span>Weiter</span>
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
             </button>
+          </div>
           </section>
 
           <Letter content={content} sectionRef={letter} />
